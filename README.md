@@ -1,35 +1,41 @@
 # MLB Predictor
 
-Research into historical Major League Baseball game-outcome forecasting, with an emphasis on chronological evaluation, data provenance, and clear reporting of uncertainty.
+<img src="docs/assets/diamond-mlb.png" width="96" height="96" alt="Navy diamond with red baseball stitches and a rising curve of data points" />
 
-**Status: early research prototype · documentation-only public release.** This repository introduces the project and its research standards. It does not currently contain a runnable application, model implementation, dataset, trained weights, or published performance results.
+How well can we estimate each team's chance of winning a Major League Baseball game using only information available before first pitch?
+
+**Research prototype · documentation only.** This repository describes the evaluation plan. It contains no runnable model, dataset, live predictions or published performance results.
+
+**No public demo is available.** The GitHub Pages link in the repository's About section returned HTTP 404 on 25 December 2026.
 
 ## Project scope
 
-The project explores how simple statistical baselines and team-strength models can be evaluated against historical baseball outcomes. The underlying work includes offline historical replay and a private interface for inspecting saved evaluation records. Those research artifacts have not been packaged for public use.
+The plan is to compare simple baselines with team-strength models on the same historical games. One way to check calibration is to ask how often teams win when the model gives them a 60% chance.
 
-The intended prediction target is a game's winning team and its win probability. Historical analysis does not establish prospective forecasting performance. No live schedule, current-season predictions, betting recommendations, or profitability claims are provided here.
+An unpublished interface prototype uses 32 invented games to illustrate schedules and scorekeeping. It assigns example probabilities by fixture order. No Elo model generates those numbers, and the examples provide no evidence of predictive accuracy.
 
 ## Research standards
 
-- Use information available before the prediction decision; keep outcome fields separate from predictive inputs.
+- Freeze inputs at the prediction cutoff and keep outcomes separate. Preserve each timestamped prediction before joining results.
 - Separate training, development, and retrospective evaluation periods. Document any previously observed evaluation data.
 - Compare candidate models with simple baselines on the same eligible games.
 - Report probability quality alongside hard-pick accuracy, including denominators, exclusions, and abstentions.
 - Record source versions, transformations, assumptions about result availability, and reproducibility limits.
 
-This initial README records the project’s evaluation principles and public release boundaries. Supporting research and contribution documentation will be added through the reviewed pull-request workflow.
+See [Research approach](docs/RESEARCH.md) for the evaluation principles and [Publication status](docs/STATUS.md) for the public release boundaries.
 
 ## Availability
 
-There are no installation or execution steps for this release. The private implementation depends on environment-specific tooling and private evaluation files. Portable dependencies, data redistribution, and a distributable example still require review before code can be offered. There is no public demo or deployment associated with this repository.
+There is nothing to install or run in this release. The historical replay depends on private evaluation files and environment-specific tools. Publishing a reproducible benchmark requires a portable setup, a review of data rights and independent validation. This project provides no betting recommendations or profitability claims.
 
-## Included in this initial commit
+## Repository layout
 
-- This project overview, maturity statement and release boundaries.
-- Research standards, data-source references and feedback guidance.
-
-No installation, dependency configuration or application test commands apply to this documentation-only commit.
+```text
+README.md          Project overview and availability
+CONTRIBUTING.md    Documentation feedback and research proposals
+docs/RESEARCH.md   Evaluation and reporting principles
+docs/STATUS.md     Release contents and publication requirements
+```
 
 ## Data sources and rights
 
@@ -41,6 +47,6 @@ No open-source license grant is included in this initial release. Third-party ma
 
 ## Feedback
 
-Documentation corrections and methodological questions are welcome through GitHub issues. Please describe the relevant assumption or passage and provide a public reference where possible. Do not attach credentials, personal information, private evaluation artifacts or third-party datasets. Link to a publisher’s official source and discuss rights before proposing substantial code or data.
+Documentation corrections and methodological questions are welcome through GitHub issues. Please describe the relevant assumption or passage and provide a public reference where possible. See [Contributing](CONTRIBUTING.md) before proposing additions.
 
 This is an independent research project and is not affiliated with or endorsed by Major League Baseball, Retrosheet, or Chadwick Baseball Bureau.
