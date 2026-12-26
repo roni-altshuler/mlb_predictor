@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src data:; style-src 'sha256-@@cssHash@@'; script-src 'sha256-@@jsHash@@'; form-action 'none'" />
+    <meta name="description" content="Only the 26 Yankees–Red Sox regular-season meetings in 2024 and 2025. Historical results and prior form from Retrosheet." />
+    <meta name="revision" content="REVISION_SHA256" />
+    <title>Diamond · New York and Boston game archive</title>
+    <style>@@style@@</style>
+  </head>
+  <body>
+    <a class="skip" href="#views">Skip to game details</a>
+    <a class="skip" href="#content">Skip to season selection</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#" aria-label="Diamond archive home"><img src="data:image/png;base64,@@icon@@" alt="" width="44" height="44" />Diamond</a>
+        <span class="archive">Game archive</span>
+        <a class="credit-link" href="#notice">Retrosheet</a><span class="flag">Historical results</span>
+      </div>
+    </header>
+    <main class="wrap" id="content" tabindex="-1">
+      <div class="title">
+        <div><p class="eyebrow">MLB &nbsp; / &nbsp; Regular season</p>
+          <h1>Yankees <span>vs</span> Red Sox</h1>
+          <p class="scope">Only the 26 regular-season meetings between these teams in 2024 and 2025.</p>
+        </div>
+        <nav id="years" aria-label="Season"></nav>
+      </div>
+      <noscript>Enable JavaScript to explore the offline archive.</noscript>
+      <p id="status" class="sr" role="status"></p>
+      <div id="error" hidden><p>This game or view is outside the archive.</p><a href="#">Return to the latest archived game</a></div>
+      <div id="layout">
+        <nav class="schedule panel" aria-label="Season meetings">
+          <div id="log"></div>
+          <div class="mobile" id="picker"></div>
+        </nav>
+        <section id="game" class="panel" aria-label="Selected game">
+          <div id="score"></div>
+          <nav id="views" aria-label="Game details"></nav>
+          <div id="detail"></div>
+        </section>
+      </div>
+      <aside class="credit" id="notice" tabindex="-1" aria-label="Data attribution">
+        <strong>Retrosheet</strong>
+        <p>@@credit@@</p>
+      </aside>
+    </main>
+    <footer class="wrap">
+      <p>Independent historical archive. No live games or forecasts. No league or club affiliation.</p>
+      <span id="revision"></span>
+    </footer>
+    <script>@@js@@</script>
+  </body>
+</html>

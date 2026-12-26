@@ -1,0 +1,18 @@
+{
+  "2024": {
+    "bytes": 465919,
+    "modified": "Sat, 19 Dec 2026 04:06:34 GMT",
+    "retrieved": "2026-12-26T01:42:34.331140+00:00",
+    "sha256": "e90d38db04f5e5b9a8d62b18a85a2952611c0ac9ce6ace02763e4c5e7d10814e",
+    "url": "https://www.retrosheet.org/gamelogs/gl2024.zip",
+    "year": 2024
+  },
+  "2025": {
+    "bytes": 466325,
+    "modified": "Sat, 19 Dec 2026 04:06:34 GMT",
+    "retrieved": "2026-12-26T01:42:34.826388+00:00",
+    "sha256": "56d4db51f3a73e2122c5a78e0262a661647f6a4b55032ae711e482d875d4771b",
+    "url": "https://www.retrosheet.org/gamelogs/gl2025.zip",
+    "year": 2025
+  }
+}
