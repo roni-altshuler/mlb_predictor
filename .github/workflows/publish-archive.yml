@@ -1,0 +1,111 @@
+name: Publish historical archive
+on:
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: Full 40-character commit SHA reviewed on main
+        type: string
+        required: true
+      deploy:
+        description: Publish the reviewed archive to public GitHub Pages
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  PUBLIC_REPO: https://github.com/roni-altshuler/mlb_predictor.git
+  SITE_URL: https://roni-altshuler.github.io/mlb_predictor/
+  HTML_SHA256: 578ea7df28992dd7074c6c58676a0084c17aeef8ee3d8b56e039038b5f943b81
+
+jobs:
+  prepare:
+    if: github.repository == 'roni-altshuler/mlb_predictor' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the reviewed public main commit
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          test "$APPROVED_SHA" = "$GITHUB_SHA"
+          git init -q
+          git fetch --no-tags --depth=1 "$PUBLIC_REPO" refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+
+      - name: Verify the self-contained page and isolate the only public file
+        run: |
+          set -euo pipefail
+          node --check src/app.js
+          python3 -m unittest -v test_archive.TestPage
+          python3 checks/verify.py site/index.html
+          mkdir "$RUNNER_TEMP/public"
+          git show HEAD:site/index.html > "$RUNNER_TEMP/public/index.html"
+          printf '%s  %s\n' "$HTML_SHA256" "$RUNNER_TEMP/public/index.html" | sha256sum --check
+
+      - name: Hand off the verified page for this run only
+        if: inputs.deploy
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/public
+          retention-days: 1
+
+  deploy:
+    needs: prepare
+    if: inputs.deploy && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Stop if main moved while the artifact was waiting
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote --exit-code "$PUBLIC_REPO" refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+
+      - name: Deploy this run's artifact
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: github-pages
+
+  validate:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Check the signed-out canonical URL and exact response bytes
+        env:
+          DEPLOYED_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          test "${DEPLOYED_URL%/}/" = "$SITE_URL"
+          for attempt in {1..8}; do
+            if result=$(curl --disable --silent --show-error --fail --proto '=https' \
+              --connect-timeout 5 --max-time 12 --max-filesize 100000 \
+              --header 'Cache-Control: no-cache' --output served.html \
+              --write-out '%{http_code} %{content_type}' "$SITE_URL") &&
+              [[ "$result" =~ ^200\ text/html(\;|$) ]] &&
+              printf '%s  served.html\n' "$HTML_SHA256" | sha256sum --check; then
+              exit 0
+            fi
+            echo "Waiting for verified content ($attempt/8)"
+            sleep 10
+          done
+          echo "::error::Live bytes unverified. Check the deployment before any further action."
+          exit 1

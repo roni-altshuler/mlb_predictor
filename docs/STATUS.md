@@ -35,7 +35,24 @@ It exercises root and project paths in fresh browser contexts. On the project pa
 
 ## Manual release gate
 
-1. Require a separate maintainer decision for publication. Check current [source terms](SOURCES.md), the exact revision, scope, hosted check results, resource limits and rollback. Keep the Website field empty while the site is unavailable.
-2. Test the proposed release commit with the source, browser and keyboard checks. If merging changes the commit ID, confirm the resulting tree and rerun the release checks on that commit. Record the tested commit, internal fingerprint, byte count and final HTML SHA-256. Stop for any mismatch or unreviewed output.
-3. Only after explicit approval use a separately reviewed Pages publication method. Publish only the verified `site/index.html` at the project path. Preserve the previous known-good artifact or, for a first release, plan to withdraw the site and restore documentation-only links. Changing GitHub permissions or enabling deployment requires separate review.
-4. Verify the signed-out HTTPS response and served bytes before adding a live link. Check the credit, both seasons, scores, sources, deep links, refresh, keyboard and mobile navigation. Update About and README to the verified canonical URL and test both paths again, starting at the portfolio if listed. Correct stale links without redeploying a matching artifact. Keep publication open until these checks pass.
+The [Pages workflow](../.github/workflows/publish-archive.yml) runs only on manual dispatch. A push, pull request or merge cannot publish this site. Deployment defaults to off. Authorization to merge this workflow is separate from authorization to publish the archive.
+
+### Before a release
+
+1. Confirm the [source terms](SOURCES.md), approved scope, rollback owner and a maintainer available to withdraw the site. Verify GitHub Pages uses Actions, the canonical project URL and the existing `github-pages` environment is restricted to `main`. Respect any additional approvals. Stop if permissions, environment rules or settings need changes.
+2. Check account-wide storage headroom and [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions), including any shared artifact allowance. This public project uses standard Ubuntu runners and one Pages artifact retained for one day only when publishing. Check [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) and any active releases. Do not assume zero account usage from a repository-level count.
+3. Test the exact merged `main` commit, including source replay, offline checks and browser paths. Confirm the PR verification and check that the merged site matches the reviewed bytes. Record the full commit SHA, site digest and internal fingerprint. The initial HTML is 82,625 bytes with SHA-256 `578ea7df28992dd7074c6c58676a0084c17aeef8ee3d8b56e039038b5f943b81` and fingerprint prefix `469bbc1e0c93`. Any changed page needs a separately reviewed digest update.
+
+### Authorized operation
+
+In Actions, choose **Publish historical archive** and **Run workflow** on `main`. Supply the exact tested 40-character `approved_sha`. With `deploy` unchecked, only preparation runs, with no artifact upload or publication. Check that preparation actually passed. A skipped job does not verify a release.
+
+Only after explicit publication approval, start a fresh manual run for the same current commit with `deploy` checked. Reruns cannot deploy. Preparation reads public Git, verifies the approved revision and copies only the committed `site/index.html` to the artifact. Only the deploy job can request a Pages deployment and an OIDC token. It checks that the remote branch still points at the approved SHA before handing off the same run's artifact.
+
+Require **prepare**, **deploy** and **validate** to have succeeded. Record the run, deployment ID and canonical URL. Validation checks the public HTTPS response without credentials or redirects and compares the complete HTML digest. A validation failure can occur after publication. Inspect the actual live state before deciding whether to withdraw. Do not deploy again just to retry a read.
+
+### Visitor acceptance and withdrawal
+
+- Keep the Website field empty while the site is unavailable. After byte verification, check both seasons, the Retrosheet credit, known scores and lineups, keyboard shortcuts, deep links, reload and browser history on desktop and mobile while signed out. Only then update About and the README through a reviewed change. Follow both links again, starting at the portfolio if listed. Fix stale links without redeploying a matching artifact.
+- **First release.** There is no prior site to restore. Stop further dispatches and check for in-flight deployments first. With incident authorization, a maintainer can use **Settings → Pages → ⋯ → Unpublish site** beside the live URL. [Unpublishing](https://docs.github.com/en/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site) preserves repository content and configuration. Verify withdrawal signed out and remove any advertised live links. A later deployment can republish the site.
+- **Later releases.** Preserve the last known-good page and digest. To restore them, review a revert on `main`, test the new commit and repeat the approval procedure. Do not dispatch a stale SHA.
