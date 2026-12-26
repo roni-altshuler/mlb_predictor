@@ -1,12 +1,18 @@
 # Validation and release status
 
-**Local historical archive only.** The app covers the 26 Yankees–Red Sox regular-season meetings in 2024 and 2025. It does not provide a league schedule, forecasts or a deployed service.
+**[Diamond is available on GitHub Pages](https://roni-altshuler.github.io/mlb_predictor/).** It covers only the 26 Yankees–Red Sox regular-season meetings in 2024 and 2025. It provides historical results and prior form, with no live scores or forecasts.
 
 > The information used here was obtained free of charge from and is copyrighted by Retrosheet.  Interested parties may contact Retrosheet at "www.retrosheet.org".
 
+## Published release
+
+On 26 December 2026, [workflow run 51980762953](https://github.com/roni-altshuler/mlb_predictor/actions/runs/51980762953) published [commit `2c8231b`](https://github.com/roni-altshuler/mlb_predictor/commit/2c8231ba8807f68070dc3f25f2ab656a1abc951a) as Pages deployment `8865923030`. Preparation, deployment and signed-out validation all passed.
+
+The public URL returned HTTP 200 without a redirect. Its 82,625 bytes matched `site/index.html` at that commit. The HTML SHA-256 is `578ea7df28992dd7074c6c58676a0084c17aeef8ee3d8b56e039038b5f943b81`. The footer shows the fingerprint prefix `469bbc1e0c93`.
+
 ## What the checks establish
 
-The single self-contained file in `site/` is the only publication candidate. The offline tests compare the page with its template, JavaScript, styles and project emblem. They verify the release fingerprint and the nine independent reference digests for game IDs, box scores, staff, batting orders, historical records, innings, venues, batting statistics and lineup overlap. The Sources panel displays a SHA-256 fingerprint computed with the revision field set to the placeholder `REVISION_SHA256`. The verification command separately prints the SHA-256 of the final HTML.
+Only `site/index.html` is published. The offline tests compare the page with its template, JavaScript, styles and project emblem. They verify the release fingerprint and the nine independent reference digests for game IDs, box scores, staff, batting orders, historical records, innings, venues, batting statistics and lineup overlap. The Sources panel displays a SHA-256 fingerprint computed with the revision field set to the placeholder `REVISION_SHA256`. The verification command separately prints the SHA-256 of the final HTML.
 
 The pull request check uses one standard Linux runner to verify the exact public head with no token permissions. It runs syntax and offline checks only. It does not retrieve baseball data, save caches, upload artifacts or publish the site. No automatic deployment is configured.
 
@@ -41,7 +47,7 @@ The [Pages workflow](../.github/workflows/publish-archive.yml) runs only on manu
 
 1. Confirm the [source terms](SOURCES.md), approved scope, rollback owner and a maintainer available to withdraw the site. Verify GitHub Pages uses Actions, the canonical project URL and the existing `github-pages` environment is restricted to `main`. Respect any additional approvals. Stop if permissions, environment rules or settings need changes.
 2. Check account-wide storage headroom and [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions), including any shared artifact allowance. This public project uses standard Ubuntu runners and one Pages artifact retained for one day only when publishing. Check [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) and any active releases. Do not assume zero account usage from a repository-level count.
-3. Test the exact merged `main` commit, including source replay, offline checks and browser paths. Confirm the PR verification and check that the merged site matches the reviewed bytes. Record the full commit SHA, site digest and internal fingerprint. The initial HTML is 82,625 bytes with SHA-256 `578ea7df28992dd7074c6c58676a0084c17aeef8ee3d8b56e039038b5f943b81` and fingerprint prefix `469bbc1e0c93`. Any changed page needs a separately reviewed digest update.
+3. Test the exact merged `main` commit, including source replay, offline checks and browser paths. Confirm the PR verification and check that the merged site matches the reviewed bytes. Record the full commit SHA, site digest and internal fingerprint. Any changed page needs a separately reviewed digest update.
 
 ### Authorized operation
 
