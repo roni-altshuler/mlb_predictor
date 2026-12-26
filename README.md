@@ -2,9 +2,11 @@
 
 <img src="docs/assets/diamond-mlb.png" width="96" height="96" alt="Navy diamond with red baseball stitches and a rising curve of data points" />
 
-**Diamond covers just the 26 regular-season meetings between the New York Yankees and Boston Red Sox in 2024 and 2025.** There are 13 games per season. Other matchups and postseason games are outside this archive.
+**[Open the Diamond archive](https://roni-altshuler.github.io/mlb_predictor/)**
 
-Explore historical box scores, lineups, managers, ballparks and prior form. This repository has no live service, pregame predictions or published model performance. The archive runs locally. No public demo is available.
+Explore all 26 regular-season meetings between the New York Yankees and Boston Red Sox in 2024 and 2025, 13 games per season. Each game includes the box score, lineups, managers, ballpark and prior form.
+
+Diamond is a historical archive. It excludes other matchups and postseason games and offers no live scores or pregame predictions.
 
 > The information used here was obtained free of charge from and is copyrighted by Retrosheet.  Interested parties may contact Retrosheet at "www.retrosheet.org".
 
@@ -36,6 +38,6 @@ python3 -m unittest -v test_archive.TestPage
 python3 checks/verify.py site/index.html
 ```
 
-See [validation and release status](docs/STATUS.md) for the full data replay, browser checks and manual publication decision. [Research principles](docs/RESEARCH.md) explain how future forecasts would be evaluated. [Corrections and contributions](CONTRIBUTING.md) are welcome.
+See [validation and release status](docs/STATUS.md) for the published revision, data replay and browser checks. [Research principles](docs/RESEARCH.md) explain how future forecasts would be evaluated. [Corrections and contributions](CONTRIBUTING.md) are welcome.
 
 Independent project. No affiliation with or endorsement by Major League Baseball, its teams or the data providers.
