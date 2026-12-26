@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src data:; style-src 'sha256-8i+0jSFmVuXm5JBGQkHZxBdUj1w4BkL/aFCMWhqu+Ws='; script-src 'sha256-CCfbAfSvEfj805w37RhkMEaq1VXumY5QHo+3GNy5Hp0='; form-action 'none'" />
+    <meta name="description" content="Only the 26 Yankees–Red Sox regular-season meetings in 2024 and 2025. Historical results and prior form from Retrosheet." />
+    <meta name="revision" content="469bbc1e0c93127743cfd7348a0e219a91993f7aa2dea22e64ac502e87c173f3" />
+    <title>Diamond · New York and Boston game archive</title>
+    <style>:root {
+  --paper: #f4f5f7;
+  --ink: #11253e;
+  --mid: #4c5d71;
+  --navy: #102840;
+  --rust: #ad392f;
+  --rule: #dde3eb;
+  --ice: #f3f6fa;
+  --blue: #1b578c;
+  font:
+    15px/1.45 system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+a:focus-visible,
+select:focus-visible {
+  outline: 3px solid #c44922;
+  outline-offset: 2px;
+  position: relative;
+  z-index: 5;
+}
+.sr,
+.skip:not(:focus) {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.skip:focus {
+  position: fixed;
+  inset: 8px auto auto 8px;
+  background: white;
+  padding: 1em;
+  z-index: 9;
+}
+main:focus {
+  outline: none;
+}
+.wrap {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--rule);
+}
+.bar,
+.brand,
+.title,
+.series,
+.cols,
+.sides,
+.heading,
+.selector,
+.facts,
+.references,
+.credit,
+footer,
+li,
+dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bar {
+  height: 72px;
+  justify-content: start;
+  gap: 18px;
+}
+.brand,
+nav a {
+  color: inherit;
+  text-decoration: none;
+}
+.brand {
+  font-weight: 850;
+  letter-spacing: -1px;
+  font-size: 23px;
+  gap: 10px;
+}
+.brand img {
+  border-radius: 12px;
+}
+.archive {
+  font-weight: 550;
+  color: var(--mid);
+  border-left: 1px solid var(--rule);
+  padding-left: 18px;
+}
+.credit-link {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+}
+.flag {
+  color: #744339;
+  background: #fff4ef;
+  border: 1px solid #ecd9cf;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+}
+.title {
+  padding: 28px 0 24px;
+  align-items: end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.eyebrow,
+.labels,
+.club > span,
+.tally span {
+  font-weight: 750;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+}
+.scope {
+  color: var(--mid);
+  font-size: 14px;
+  margin-top: 8px;
+}
+.eyebrow {
+  color: var(--rust);
+  margin-bottom: 6px;
+}
+h1 {
+  font-size: clamp(28px, 3.1vw, 40px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+h1 span {
+  color: var(--mid);
+  font-size: 0.69em;
+  font-weight: 500;
+  padding: 0 0.06em;
+}
+h2 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+h3 {
+  font-size: 15px;
+  background: var(--ice);
+  border-radius: 6px;
+  padding: 9px 12px;
+}
+#years {
+  display: flex;
+  gap: 3px;
+  background: #e3e7ee;
+  border-radius: 10px;
+  padding: 4px;
+  font-size: 14px;
+}
+#years:empty {
+  display: none;
+}
+#years a {
+  padding: 9px 24px;
+  border-radius: 7px;
+  color: #42546a;
+  font-weight: 680;
+}
+#years [aria-current] {
+  background: var(--navy);
+  color: white;
+}
+#years a:hover:not([aria-current]) {
+  background: #f9fbff;
+}
+#layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.panel,
+#error {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 15px;
+  box-shadow: 0 2px 4px #11253e05;
+  min-width: 0;
+}
+#error {
+  padding: 32px;
+  text-align: center;
+}
+.schedule {
+  padding: 8px;
+}
+.series {
+  flex-wrap: wrap;
+  padding: 10px 10px 16px;
+  font-size: 13px;
+  gap: 6px;
+}
+.series span {
+  color: var(--mid);
+  font-weight: 600;
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  padding: 0 13px;
+}
+.labels {
+  background: var(--ice);
+  color: var(--mid);
+  height: 32px;
+  border-radius: 5px;
+  letter-spacing: 1px;
+}
+.meet {
+  position: relative;
+  min-height: 44px;
+  border-bottom: 1px solid #e9edf2;
+  font-size: 13px;
+}
+.meet span {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  color: var(--mid);
+}
+.meet .won {
+  color: var(--ink);
+  font-weight: 760;
+}
+.meet b {
+  font-size: 15px;
+}
+.meet time {
+  font-weight: 600;
+}
+.meet:last-child {
+  border-bottom: 0;
+}
+.meet:hover,
+#views a:hover {
+  background: var(--ice);
+}
+.meet[aria-current] {
+  background: #fff2ec;
+  border-color: transparent;
+  border-radius: 5px;
+  box-shadow: inset 3px 0 var(--rust);
+}
+.meet[aria-current] time {
+  color: var(--rust);
+}
+.mobile {
+  display: none;
+}
+.mast {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  background: var(--navy);
+  color: white;
+  border-radius: 14px 14px 0 0;
+  text-align: center;
+  padding: 19px;
+  font-size: 13px;
+  color: #dae5f2;
+}
+.mast:before,
+.mast:after {
+  content: "";
+  z-index: -1;
+  border-radius: 49% 0 0 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 350px;
+  width: 350px;
+  transform: translate(-50%, -46%) rotate(45deg);
+  border: 1px solid #ffffff15;
+  box-shadow:
+    0 0 0 27px #ffffff03,
+    0 0 0 28px #ffffff0a,
+    0 0 0 60px #ffffff03,
+    0 0 0 61px #ffffff0a;
+}
+.mast:after {
+  width: 205px;
+  height: 205px;
+  top: 74%;
+  transform: translate(-50%, -33%) rotate(45deg);
+  background: #ffffff03;
+  box-shadow: none;
+  border-radius: 0;
+}
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr 1fr;
+  margin: 16px 0;
+  gap: 10px;
+}
+.club {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+.club span {
+  color: #f8bc9d;
+}
+.club b {
+  font-size: clamp(22px, 2.1vw, 30px);
+  letter-spacing: -0.035em;
+  color: white;
+  line-height: 1.2;
+}
+.club small {
+  font-size: 13px;
+}
+.tally {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.tally div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  line-height: 1;
+  color: white;
+  font-size: clamp(46px, 4.7vw, 62px);
+  letter-spacing: -0.05em;
+}
+.tally i {
+  font-style: normal;
+  color: #91a9bd;
+  font-size: 0.58em;
+}
+.tally span {
+  letter-spacing: 1.2px;
+  font-size: 11px;
+  border-radius: 3px;
+  color: var(--navy);
+  background: #ffdfcb;
+  padding: 2px 8px;
+}
+#views {
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  padding: 0 18px;
+  gap: 14px;
+}
+#views a {
+  display: grid;
+  place-items: center;
+  border-bottom: 3px solid transparent;
+  color: var(--mid);
+  font-weight: 650;
+  font-size: 14px;
+  padding: 15px 12px 12px;
+}
+#views [aria-current] {
+  color: var(--rust);
+  border-color: var(--rust);
+}
+#detail {
+  padding: 20px 26px 22px;
+}
+.heading {
+  margin: 0 0 13px;
+}
+.dim,
+.key,
+.note,
+.recent,
+dt {
+  color: var(--mid);
+}
+.dim,
+.key,
+.recent {
+  font-size: 13px;
+}
+.key {
+  margin: 9px 0 23px;
+}
+.note {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 12px 0 17px;
+}
+.note:last-child {
+  margin-bottom: 0;
+}
+.innings {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+}
+th,
+td {
+  padding: 6px 1px;
+  border-bottom: 1px solid var(--rule);
+}
+th:first-child {
+  text-align: left;
+  padding-left: 10px;
+}
+thead th {
+  background: var(--ice);
+  color: var(--mid);
+  font-size: 12px;
+}
+td {
+  color: var(--mid);
+  min-width: 20px;
+}
+tbody th,
+.scored,
+.runs {
+  font-weight: 750;
+  color: var(--ink);
+}
+.runs {
+  background: var(--ice);
+}
+.twins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+dl {
+  padding: 3px 8px;
+}
+dl div {
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 14px;
+}
+dt {
+  flex: none;
+}
+dd {
+  text-align: right;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.facts {
+  border-top: 1px solid var(--rule);
+  padding: 12px 8px 0;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.facts div {
+  display: block;
+}
+.facts dt {
+  font-size: 12px;
+}
+.facts dd {
+  text-align: left;
+  margin-top: 3px;
+}
+ol {
+  list-style: none;
+  padding: 0 6px;
+}
+li {
+  padding: 8px 4px;
+  gap: 9px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+li b {
+  margin-right: auto;
+  font-weight: 600;
+}
+li span {
+  color: var(--mid);
+  font-size: 12px;
+}
+.cutoff {
+  color: var(--rust);
+  font-weight: 700;
+}
+.recent {
+  margin: 10px 8px 7px;
+}
+.streak {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  padding: 0 8px 6px;
+  text-align: center;
+}
+.streak span {
+  padding: 5px 0;
+  border-radius: 4px;
+  background: #edf0f5;
+  color: var(--mid);
+  font-size: 12px;
+  font-weight: 750;
+}
+.streak .W {
+  color: #0e5c4b;
+  background: #d8f1e8;
+}
+.source {
+  padding: 0;
+}
+.source div {
+  border-top: 1px solid var(--rule);
+  align-items: start;
+  padding: 10px 0;
+}
+.source dd {
+  max-width: 65%;
+  font-size: 13px;
+}
+.references {
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: start;
+  font-size: 14px;
+  font-weight: 650;
+}
+.credit {
+  justify-content: start;
+  gap: 18px;
+  padding: 16px 20px;
+  margin-top: 20px;
+  background: #e7edf2;
+  border-radius: 10px;
+  color: #344d62;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.credit strong {
+  color: var(--ink);
+}
+footer {
+  padding: 18px 0 26px;
+  color: var(--mid);
+  font-size: 12px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#revision {
+  font-family: monospace;
+}
+@media (max-width: 1020px) {
+  #layout {
+    grid-template-columns: 268px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .cols {
+    gap: 10px;
+    padding: 0 8px;
+  }
+  .wrap {
+    width: 95%;
+  }
+  #detail {
+    padding: 18px;
+  }
+  .series {
+    padding: 10px 6px;
+  }
+  .series h2 {
+    font-size: 16px;
+  }
+  .twins {
+    gap: 12px;
+  }
+  dl div {
+    font-size: 13px;
+  }
+}
+@media (max-width: 860px) {
+  .wrap {
+    width: min(94%, 700px);
+  }
+  #layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .schedule {
+    padding: 0 12px 12px;
+  }
+  #log {
+    display: none;
+  }
+  .mobile {
+    display: block;
+  }
+  .selector {
+    gap: 10px;
+  }
+  .selector a,
+  .selector span,
+  .selector select {
+    border: 1px solid #bfcbd9;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    height: 42px;
+    font-size: 24px;
+  }
+  .selector a,
+  .selector span {
+    min-width: 42px;
+    background: var(--ice);
+  }
+  .selector span {
+    color: #778697;
+    opacity: 0.55;
+  }
+  .selector select {
+    flex: 1;
+    min-width: 0;
+    font: 600 15px system-ui;
+    background: white;
+    color: var(--ink);
+    padding: 0 8px;
+    text-align: center;
+  }
+  .series {
+    padding: 9px 0;
+  }
+  .bar {
+    height: 62px;
+  }
+  .title {
+    padding: 20px 0;
+  }
+  .credit {
+    display: block;
+    padding: 14px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 580px) {
+  .archive {
+    display: none;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .brand img {
+    width: 37px;
+    height: 37px;
+  }
+  .bar {
+    gap: 10px;
+  }
+  .flag {
+    font-size: 11px;
+    padding: 5px 6px;
+  }
+  .title {
+    display: block;
+    padding: 16px 0 12px;
+  }
+  #years {
+    margin-top: 13px;
+    padding: 3px;
+  }
+  #years a {
+    flex: 1;
+    padding: 9px;
+    text-align: center;
+  }
+  .sides {
+    gap: 4px;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin: 15px 0;
+  }
+  .mast {
+    padding: 15px 6px;
+    font-size: 12px;
+  }
+  .club small {
+    display: none;
+  }
+  .club b {
+    font-size: 20px;
+  }
+  .club span,
+  .tally span {
+    font-size: 10px;
+  }
+  .tally div {
+    font-size: 38px;
+    gap: 5px;
+  }
+  #views {
+    padding: 0;
+    gap: 0;
+    justify-content: space-evenly;
+  }
+  #views a {
+    font-size: 13px;
+    padding: 13px 3px 10px;
+  }
+  #detail {
+    padding: 16px 12px;
+  }
+  .twins {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  th:first-child {
+    padding-left: 3px;
+  }
+  td {
+    min-width: 0;
+  }
+  .key,
+  .innings,
+  thead th {
+    font-size: 12px;
+  }
+  .facts {
+    display: block;
+  }
+  .facts div {
+    display: flex;
+  }
+  .facts dt {
+    font-size: 13px;
+  }
+  .facts dd {
+    text-align: right;
+    margin: 0;
+  }
+  .source div {
+    display: block;
+  }
+  .source dd {
+    text-align: left;
+    max-width: 100%;
+    margin-top: 2px;
+  }
+  .references {
+    gap: 15px;
+  }
+}
+@media (max-width: 380px) {
+  .credit-link {
+    font-size: 11px;
+  }
+  .bar {
+    gap: 6px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 3px;
+  }
+  .flag {
+    font-size: 10px;
+    padding: 5px;
+  }
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+  .tally div {
+    font-size: 32px;
+  }
+  .club b {
+    font-size: 18px;
+  }
+  .selector {
+    gap: 5px;
+  }
+  .selector select {
+    font-size: 13px;
+    padding: 0 3px;
+  }
+  .selector a,
+  .selector span {
+    min-width: 34px;
+  }
+  .series span {
+    font-size: 12px;
+  }
+  #views a,
+  .key {
+    font-size: 11px;
+  }
+  .innings,
+  thead th {
+    font-size: 11px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <a class="skip" href="#views">Skip to game details</a>
+    <a class="skip" href="#content">Skip to season selection</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#" aria-label="Diamond archive home"><img src="data:image/png;base64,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" alt="" width="44" height="44" />Diamond</a>
+        <span class="archive">Game archive</span>
+        <a class="credit-link" href="#notice">Retrosheet</a><span class="flag">Historical results</span>
+      </div>
+    </header>
+    <main class="wrap" id="content" tabindex="-1">
+      <div class="title">
+        <div><p class="eyebrow">MLB &nbsp; / &nbsp; Regular season</p>
+          <h1>Yankees <span>vs</span> Red Sox</h1>
+          <p class="scope">Only the 26 regular-season meetings between these teams in 2024 and 2025.</p>
+        </div>
+        <nav id="years" aria-label="Season"></nav>
+      </div>
+      <noscript>Enable JavaScript to explore the offline archive.</noscript>
+      <p id="status" class="sr" role="status"></p>
+      <div id="error" hidden><p>This game or view is outside the archive.</p><a href="#">Return to the latest archived game</a></div>
+      <div id="layout">
+        <nav class="schedule panel" aria-label="Season meetings">
+          <div id="log"></div>
+          <div class="mobile" id="picker"></div>
+        </nav>
+        <section id="game" class="panel" aria-label="Selected game">
+          <div id="score"></div>
+          <nav id="views" aria-label="Game details"></nav>
+          <div id="detail"></div>
+        </section>
+      </div>
+      <aside class="credit" id="notice" tabindex="-1" aria-label="Data attribution">
+        <strong>Retrosheet</strong>
+        <p>The information used here was obtained free of charge from and is copyrighted by Retrosheet.  Interested parties may contact Retrosheet at "www.retrosheet.org".</p>
+      </aside>
+    </main>
+    <footer class="wrap">
+      <p>Independent historical archive. No live games or forecasts. No league or club affiliation.</p>
+      <span id="revision"></span>
+    </footer>
+    <script>const archive = {"notice":"The information used here was obtained free of charge from and is copyrighted by Retrosheet.  Interested parties may contact Retrosheet at \"www.retrosheet.org\".","version":"rivalry-2","sources":{"2024":{"bytes":465919,"modified":"Sat, 19 Dec 2026 04:06:34 GMT","retrieved":"2026-12-26T01:42:34.331140+00:00","sha256":"e90d38db04f5e5b9a8d62b18a85a2952611c0ac9ce6ace02763e4c5e7d10814e","url":"https://www.retrosheet.org/gamelogs/gl2024.zip","year":2024},"2025":{"bytes":466325,"modified":"Sat, 19 Dec 2026 04:06:34 GMT","retrieved":"2026-12-26T01:42:34.826388+00:00","sha256":"56d4db51f3a73e2122c5a78e0262a661647f6a4b55032ae711e482d875d4771b","url":"https://www.retrosheet.org/gamelogs/gl2025.zip","year":2025}},"clubs":{"BOS":"Boston Red Sox","NYA":"New York Yankees"},"venues":{"BOS07":"Fenway Park","NYC21":"Yankee Stadium II"},"events":[{"id":"MLB:2024:R:20240614:BOS:NYA:0","season":2024,"day":"2024-06-14","leg":"0","cutoff":"2024-06-12","history":[{"wins":49,"losses":21,"vsWins":0,"vsLosses":0,"form":"WWWWLLWWWW","shared":7,"previous":["MLB:2024:R:20240611:KCA:NYA:0","MLB:2024:R:20240612:KCA:NYA:0"]},{"wins":34,"losses":34,"vsWins":0,"vsLosses":0,"form":"WLLWWLLWLW","shared":6,"previous":["MLB:2024:R:20240611:BOS:PHI:0","MLB:2024:R:20240612:BOS:PHI:0"]}],"observed":{"teams":[{"team":"NYA","runs":8,"hits":10,"errors":0,"homers":2,"walks":4,"strikeouts":11,"line":[2,0,0,1,2,0,0,0,3],"starter":["gil-l001","Luis Gil"],"manager":["boona001","Aaron Boone"],"order":[["volpa001","Anthony Volpe",6],["sotoj001","Juan Soto",7],["judga001","Aaron Judge",8],["verda001","Alex Verdugo",9],["stanm004","Giancarlo Stanton",10],["rizza001","Anthony Rizzo",3],["torrg001","Gleyber Torres",4],["cabro002","Oswaldo Cabrera",5],["trevj001","Jose Trevino",2]]},{"team":"BOS","runs":1,"hits":5,"errors":2,"homers":0,"walks":7,"strikeouts":14,"line":[0,0,0,1,0,0,0,0,0],"starter":["bellb002","Brayan Bello"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",7],["hamid002","David Hamilton",6],["oneit001","Tyler O'Neill",9],["dever001","Rafael Devers",5],["yoshm002","Masataka Yoshida",10],["wongc001","Connor Wong",2],["valde002","Enmanuel Valdez",4],["smitd008","Dominic Smith",3],["rafac001","Ceddanne Rafaela",8]]}],"park":"BOS07","gameType":"Night","minutes":182,"attendance":35024,"plate":["randt901","Tony Randazzo"],"firstPitch":null,"complete":"2024-06-14"}},{"id":"MLB:2024:R:20240615:BOS:NYA:0","season":2024,"day":"2024-06-15","leg":"0","cutoff":"2024-06-13","history":[{"wins":49,"losses":22,"vsWins":0,"vsLosses":0,"form":"WWWLLWWWWL","shared":7,"previous":["MLB:2024:R:20240612:KCA:NYA:0","MLB:2024:R:20240613:KCA:NYA:0"]},{"wins":35,"losses":34,"vsWins":0,"vsLosses":0,"form":"LLWWLLWLWW","shared":5,"previous":["MLB:2024:R:20240612:BOS:PHI:0","MLB:2024:R:20240613:BOS:PHI:0"]}],"observed":{"teams":[{"team":"NYA","runs":4,"hits":6,"errors":1,"homers":1,"walks":6,"strikeouts":10,"line":[0,2,0,0,0,0,1,1,0],"starter":["rodoc001","Carlos Rodon"],"manager":["boona001","Aaron Boone"],"order":[["volpa001","Anthony Volpe",6],["sotoj001","Juan Soto",7],["judga001","Aaron Judge",8],["verda001","Alex Verdugo",9],["stanm004","Giancarlo Stanton",10],["rizza001","Anthony Rizzo",3],["torrg001","Gleyber Torres",4],["wella002","Austin Wells",2],["lemad001","DJ LeMahieu",5]]},{"team":"BOS","runs":8,"hits":12,"errors":1,"homers":0,"walks":5,"strikeouts":11,"line":[3,2,0,0,0,0,1,2,null],"starter":["crisc002","Cooper Criswell"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",8],["refsr001","Rob Refsnyder",9],["oneit001","Tyler O'Neill",7],["dever001","Rafael Devers",5],["wongc001","Connor Wong",2],["yoshm002","Masataka Yoshida",10],["westj003","Jamie Westbrook",4],["dalbb001","Bobby Dalbec",3],["rafac001","Ceddanne Rafaela",6]]}],"park":"BOS07","gameType":"Night","minutes":188,"attendance":36673,"plate":["tosia901","Alex Tosi"],"firstPitch":null,"complete":"2024-06-15"}},{"id":"MLB:2024:R:20240616:BOS:NYA:0","season":2024,"day":"2024-06-16","leg":"0","cutoff":"2024-06-14","history":[{"wins":50,"losses":22,"vsWins":1,"vsLosses":0,"form":"WWLLWWWWLW","shared":6,"previous":["MLB:2024:R:20240613:KCA:NYA:0","MLB:2024:R:20240614:BOS:NYA:0"]},{"wins":35,"losses":35,"vsWins":0,"vsLosses":1,"form":"LWWLLWLWWL","shared":8,"previous":["MLB:2024:R:20240613:BOS:PHI:0","MLB:2024:R:20240614:BOS:NYA:0"]}],"observed":{"teams":[{"team":"NYA","runs":3,"hits":6,"errors":1,"homers":2,"walks":2,"strikeouts":14,"line":[1,0,0,0,0,2,0,0,0],"starter":["strom001","Marcus Stroman"],"manager":["boona001","Aaron Boone"],"order":[["volpa001","Anthony Volpe",6],["sotoj001","Juan Soto",7],["judga001","Aaron Judge",8],["verda001","Alex Verdugo",9],["stanm004","Giancarlo Stanton",10],["rizza001","Anthony Rizzo",3],["torrg001","Gleyber Torres",4],["trevj001","Jose Trevino",2],["lemad001","DJ LeMahieu",5]]},{"team":"BOS","runs":9,"hits":14,"errors":1,"homers":0,"walks":6,"strikeouts":5,"line":[0,2,1,0,1,0,3,2,null],"starter":["crawk001","Kutter Crawford"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",7],["hamid002","David Hamilton",6],["refsr001","Rob Refsnyder",9],["dever001","Rafael Devers",5],["wongc001","Connor Wong",2],["yoshm002","Masataka Yoshida",10],["valde002","Enmanuel Valdez",4],["smitd008","Dominic Smith",3],["rafac001","Ceddanne Rafaela",8]]}],"park":"BOS07","gameType":"Night","minutes":186,"attendance":36718,"plate":["belld901","Dan Bellino"],"firstPitch":null,"complete":"2024-06-16"}},{"id":"MLB:2024:R:20240705:NYA:BOS:0","season":2024,"day":"2024-07-05","leg":"0","cutoff":"2024-07-03","history":[{"wins":46,"losses":39,"vsWins":2,"vsLosses":1,"form":"LWWWLLLWWW","shared":7,"previous":["MLB:2024:R:20240702:MIA:BOS:0","MLB:2024:R:20240703:MIA:BOS:0"]},{"wins":54,"losses":34,"vsWins":1,"vsLosses":2,"form":"WLLLLWLWLL","shared":7,"previous":["MLB:2024:R:20240702:NYA:CIN:0","MLB:2024:R:20240703:NYA:CIN:0"]}],"observed":{"teams":[{"team":"BOS","runs":5,"hits":8,"errors":1,"homers":3,"walks":2,"strikeouts":12,"line":[0,0,0,0,1,0,0,0,2,2],"starter":["houct001","Tanner Houck"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",8],["refsr001","Rob Refsnyder",9],["oneit001","Tyler O'Neill",7],["dever001","Rafael Devers",5],["wongc001","Connor Wong",2],["gonzr003","Romy Gonzalez",3],["yoshm002","Masataka Yoshida",10],["valde002","Enmanuel Valdez",4],["rafac001","Ceddanne Rafaela",6]]},{"team":"NYA","runs":3,"hits":6,"errors":2,"homers":0,"walks":5,"strikeouts":6,"line":[0,0,0,3,0,0,0,0,0,0],"starter":["cortn001","Nestor Cortes"],"manager":["boona001","Aaron Boone"],"order":[["riceb001","Ben Rice",3],["sotoj001","Juan Soto",9],["judga001","Aaron Judge",10],["verda001","Alex Verdugo",7],["torrg001","Gleyber Torres",4],["wella002","Austin Wells",2],["volpa001","Anthony Volpe",6],["grist001","Trent Grisham",8],["lemad001","DJ LeMahieu",5]]}],"park":"NYC21","gameType":"Night","minutes":169,"attendance":47158,"plate":["ortir901","Roberto Ortiz"],"firstPitch":null,"complete":"2024-07-05"}},{"id":"MLB:2024:R:20240706:NYA:BOS:0","season":2024,"day":"2024-07-06","leg":"0","cutoff":"2024-07-04","history":[{"wins":47,"losses":39,"vsWins":2,"vsLosses":1,"form":"WWWLLLWWWW","shared":6,"previous":["MLB:2024:R:20240703:MIA:BOS:0","MLB:2024:R:20240704:MIA:BOS:0"]},{"wins":54,"losses":35,"vsWins":1,"vsLosses":2,"form":"LLLLWLWLLL","shared":5,"previous":["MLB:2024:R:20240703:NYA:CIN:0","MLB:2024:R:20240704:NYA:CIN:0"]}],"observed":{"teams":[{"team":"BOS","runs":4,"hits":8,"errors":0,"homers":1,"walks":2,"strikeouts":13,"line":[0,0,3,0,1,0,0,0,0],"starter":["wincj001","Josh Winckowski"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",7],["hamid002","David Hamilton",6],["abrew002","Wilyer Abreu",9],["dever001","Rafael Devers",5],["valde002","Enmanuel Valdez",4],["yoshm002","Masataka Yoshida",10],["mcgur002","Reese McGuire",2],["smitd008","Dominic Smith",3],["rafac001","Ceddanne Rafaela",8]]},{"team":"NYA","runs":14,"hits":14,"errors":1,"homers":4,"walks":4,"strikeouts":7,"line":[1,0,2,0,7,0,4,0,null],"starter":["coleg001","Gerrit Cole"],"manager":["boona001","Aaron Boone"],"order":[["riceb001","Ben Rice",3],["sotoj001","Juan Soto",10],["judga001","Aaron Judge",9],["verda001","Alex Verdugo",7],["volpa001","Anthony Volpe",6],["grist001","Trent Grisham",8],["trevj001","Jose Trevino",2],["cabro002","Oswaldo Cabrera",4],["lemad001","DJ LeMahieu",5]]}],"park":"NYC21","gameType":"Day","minutes":177,"attendance":45504,"plate":["marqa901","Alfonso Marquez"],"firstPitch":null,"complete":"2024-07-06"}},{"id":"MLB:2024:R:20240707:NYA:BOS:0","season":2024,"day":"2024-07-07","leg":"0","cutoff":"2024-07-05","history":[{"wins":48,"losses":39,"vsWins":3,"vsLosses":1,"form":"WWLLLWWWWW","shared":5,"previous":["MLB:2024:R:20240704:MIA:BOS:0","MLB:2024:R:20240705:NYA:BOS:0"]},{"wins":54,"losses":36,"vsWins":1,"vsLosses":3,"form":"LLLWLWLLLL","shared":8,"previous":["MLB:2024:R:20240704:NYA:CIN:0","MLB:2024:R:20240705:NYA:BOS:0"]}],"observed":{"teams":[{"team":"BOS","runs":3,"hits":6,"errors":0,"homers":3,"walks":1,"strikeouts":13,"line":[0,0,0,0,0,0,1,1,1],"starter":["crawk001","Kutter Crawford"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",8],["hamid002","David Hamilton",4],["oneit001","Tyler O'Neill",7],["dever001","Rafael Devers",5],["wongc001","Connor Wong",2],["yoshm002","Masataka Yoshida",10],["abrew002","Wilyer Abreu",9],["smitd008","Dominic Smith",3],["rafac001","Ceddanne Rafaela",6]]},{"team":"NYA","runs":0,"hits":4,"errors":1,"homers":0,"walks":1,"strikeouts":6,"line":[0,0,0,0,0,0,0,0,0],"starter":["gil-l001","Luis Gil"],"manager":["boona001","Aaron Boone"],"order":[["riceb001","Ben Rice",3],["sotoj001","Juan Soto",9],["judga001","Aaron Judge",10],["verda001","Alex Verdugo",7],["volpa001","Anthony Volpe",6],["wella002","Austin Wells",2],["cabro002","Oswaldo Cabrera",4],["grist001","Trent Grisham",8],["lemad001","DJ LeMahieu",5]]}],"park":"NYC21","gameType":"Night","minutes":143,"attendance":45250,"plate":["barrl901","Lance Barrett"],"firstPitch":null,"complete":"2024-07-07"}},{"id":"MLB:2024:R:20240726:BOS:NYA:0","season":2024,"day":"2024-07-26","leg":"0","cutoff":"2024-07-24","history":[{"wins":60,"losses":44,"vsWins":2,"vsLosses":4,"form":"LWWLWLLWLL","shared":7,"previous":["MLB:2024:R:20240723:NYA:NYN:0","MLB:2024:R:20240724:NYA:NYN:0"]},{"wins":54,"losses":47,"vsWins":4,"vsLosses":2,"form":"WLWWLLLLWL","shared":5,"previous":["MLB:2024:R:20240723:COL:BOS:0","MLB:2024:R:20240724:COL:BOS:0"]}],"observed":{"teams":[{"team":"NYA","runs":7,"hits":13,"errors":0,"homers":3,"walks":3,"strikeouts":6,"line":[0,1,0,0,2,0,4,0,0],"starter":["cortn001","Nestor Cortes"],"manager":["boona001","Aaron Boone"],"order":[["verda001","Alex Verdugo",9],["sotoj001","Juan Soto",7],["judga001","Aaron Judge",10],["wella002","Austin Wells",2],["torrg001","Gleyber Torres",4],["riceb001","Ben Rice",3],["volpa001","Anthony Volpe",6],["grist001","Trent Grisham",8],["cabro002","Oswaldo Cabrera",5]]},{"team":"BOS","runs":9,"hits":14,"errors":1,"homers":1,"walks":5,"strikeouts":12,"line":[1,0,1,1,1,0,2,3,null],"starter":["bellb002","Brayan Bello"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",8],["refsr001","Rob Refsnyder",7],["wongc001","Connor Wong",2],["dever001","Rafael Devers",5],["oneit001","Tyler O'Neill",9],["yoshm002","Masataka Yoshida",10],["gonzr003","Romy Gonzalez",3],["rafac001","Ceddanne Rafaela",6],["westj003","Jamie Westbrook",4]]}],"park":"BOS07","gameType":"Night","minutes":188,"attendance":36661,"plate":["wendh902","Hunter Wendelstedt"],"firstPitch":null,"complete":"2024-07-26"}},{"id":"MLB:2024:R:20240727:BOS:NYA:0","season":2024,"day":"2024-07-27","leg":"0","cutoff":"2024-07-25","history":[{"wins":60,"losses":44,"vsWins":2,"vsLosses":4,"form":"LWWLWLLWLL","shared":7,"previous":["MLB:2024:R:20240723:NYA:NYN:0","MLB:2024:R:20240724:NYA:NYN:0"]},{"wins":54,"losses":47,"vsWins":4,"vsLosses":2,"form":"WLWWLLLLWL","shared":5,"previous":["MLB:2024:R:20240723:COL:BOS:0","MLB:2024:R:20240724:COL:BOS:0"]}],"observed":{"teams":[{"team":"NYA","runs":11,"hits":16,"errors":1,"homers":3,"walks":5,"strikeouts":8,"line":[3,1,0,0,1,0,1,1,1,3],"starter":["strom001","Marcus Stroman"],"manager":["boona001","Aaron Boone"],"order":[["verda001","Alex Verdugo",9],["sotoj001","Juan Soto",7],["judga001","Aaron Judge",10],["wella002","Austin Wells",2],["torrg001","Gleyber Torres",4],["riceb001","Ben Rice",3],["volpa001","Anthony Volpe",6],["grist001","Trent Grisham",8],["cabro002","Oswaldo Cabrera",5]]},{"team":"BOS","runs":8,"hits":13,"errors":1,"homers":3,"walks":5,"strikeouts":9,"line":[3,2,0,0,1,0,2,0,0,0],"starter":["crawk001","Kutter Crawford"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",8],["abrew002","Wilyer Abreu",9],["yoshm002","Masataka Yoshida",10],["dever001","Rafael Devers",5],["oneit001","Tyler O'Neill",7],["smitd008","Dominic Smith",3],["wongc001","Connor Wong",2],["hamid002","David Hamilton",4],["rafac001","Ceddanne Rafaela",6]]}],"park":"BOS07","gameType":"Night","minutes":218,"attendance":36711,"plate":["tumpj901","John Tumpane"],"firstPitch":null,"complete":"2024-07-27"}},{"id":"MLB:2024:R:20240728:BOS:NYA:0","season":2024,"day":"2024-07-28","leg":"0","cutoff":"2024-07-26","history":[{"wins":60,"losses":45,"vsWins":2,"vsLosses":5,"form":"WWLWLLWLLL","shared":7,"previous":["MLB:2024:R:20240724:NYA:NYN:0","MLB:2024:R:20240726:BOS:NYA:0"]},{"wins":55,"losses":47,"vsWins":5,"vsLosses":2,"form":"LWWLLLLWLW","shared":5,"previous":["MLB:2024:R:20240724:COL:BOS:0","MLB:2024:R:20240726:BOS:NYA:0"]}],"observed":{"teams":[{"team":"NYA","runs":8,"hits":10,"errors":1,"homers":0,"walks":7,"strikeouts":5,"line":[3,0,0,1,0,0,1,2,1],"starter":["rodoc001","Carlos Rodon"],"manager":["boona001","Aaron Boone"],"order":[["verda001","Alex Verdugo",9],["sotoj001","Juan Soto",7],["judga001","Aaron Judge",10],["wella002","Austin Wells",2],["chisj001","Jazz Chisholm",8],["torrg001","Gleyber Torres",4],["riceb001","Ben Rice",3],["volpa001","Anthony Volpe",6],["cabro002","Oswaldo Cabrera",5]]},{"team":"BOS","runs":2,"hits":7,"errors":3,"homers":2,"walks":2,"strikeouts":11,"line":[0,0,0,2,0,0,0,0,0],"starter":["houct001","Tanner Houck"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",8],["refsr001","Rob Refsnyder",7],["wongc001","Connor Wong",2],["dever001","Rafael Devers",5],["oneit001","Tyler O'Neill",9],["gonzr003","Romy Gonzalez",3],["jansd001","Danny Jansen",10],["rafac001","Ceddanne Rafaela",6],["westj003","Jamie Westbrook",4]]}],"park":"BOS07","gameType":"Night","minutes":179,"attendance":36410,"plate":["mahrn901","Nick Mahrley"],"firstPitch":null,"complete":"2024-07-28"}},{"id":"MLB:2024:R:20240912:NYA:BOS:0","season":2024,"day":"2024-09-12","leg":"0","cutoff":"2024-09-10","history":[{"wins":73,"losses":72,"vsWins":5,"vsLosses":4,"form":"LLLLLWWLWL","shared":5,"previous":["MLB:2024:R:20240909:BOS:BAL:0","MLB:2024:R:20240910:BOS:BAL:0"]},{"wins":83,"losses":62,"vsWins":4,"vsLosses":5,"form":"LLWLLWWLWL","shared":7,"previous":["MLB:2024:R:20240909:NYA:KCA:0","MLB:2024:R:20240910:NYA:KCA:0"]}],"observed":{"teams":[{"team":"BOS","runs":1,"hits":4,"errors":0,"homers":1,"walks":4,"strikeouts":14,"line":[0,0,0,0,1,0,0,0,0,0],"starter":["crisc002","Cooper Criswell"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",7],["dever001","Rafael Devers",5],["gonzr003","Romy Gonzalez",4],["oneit001","Tyler O'Neill",10],["wongc001","Connor Wong",3],["stort001","Trevor Story",6],["jansd001","Danny Jansen",2],["abrew002","Wilyer Abreu",9],["rafac001","Ceddanne Rafaela",8]]},{"team":"NYA","runs":2,"hits":7,"errors":0,"homers":1,"walks":5,"strikeouts":8,"line":[1,0,0,0,0,0,0,0,0,1],"starter":["cortn001","Nestor Cortes"],"manager":["boona001","Aaron Boone"],"order":[["torrg001","Gleyber Torres",4],["sotoj001","Juan Soto",9],["judga001","Aaron Judge",8],["wella002","Austin Wells",2],["stanm004","Giancarlo Stanton",10],["chisj001","Jazz Chisholm",5],["domij003","Jasson Dominguez",7],["rizza001","Anthony Rizzo",3],["volpa001","Anthony Volpe",6]]}],"park":"NYC21","gameType":"Night","minutes":174,"attendance":40229,"plate":["ramoc901","Charlie Ramos"],"firstPitch":null,"complete":"2024-09-12"}},{"id":"MLB:2024:R:20240913:NYA:BOS:0","season":2024,"day":"2024-09-13","leg":"0","cutoff":"2024-09-11","history":[{"wins":74,"losses":72,"vsWins":5,"vsLosses":4,"form":"LLLLWWLWLW","shared":8,"previous":["MLB:2024:R:20240910:BOS:BAL:0","MLB:2024:R:20240911:BOS:BAL:0"]},{"wins":84,"losses":62,"vsWins":4,"vsLosses":5,"form":"LWLLWWLWLW","shared":7,"previous":["MLB:2024:R:20240910:NYA:KCA:0","MLB:2024:R:20240911:NYA:KCA:0"]}],"observed":{"teams":[{"team":"BOS","runs":4,"hits":9,"errors":0,"homers":2,"walks":1,"strikeouts":12,"line":[0,0,0,0,0,2,2,0,0],"starter":["fittr001","Richard Fitts"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",8],["dever001","Rafael Devers",5],["oneit001","Tyler O'Neill",7],["yoshm002","Masataka Yoshida",10],["wongc001","Connor Wong",2],["abrew002","Wilyer Abreu",9],["casat001","Triston Casas",3],["stort001","Trevor Story",6],["rafac001","Ceddanne Rafaela",4]]},{"team":"NYA","runs":5,"hits":7,"errors":0,"homers":1,"walks":6,"strikeouts":7,"line":[0,0,0,0,0,0,5,0,null],"starter":["schmc002","Clarke Schmidt"],"manager":["boona001","Aaron Boone"],"order":[["torrg001","Gleyber Torres",4],["sotoj001","Juan Soto",9],["judga001","Aaron Judge",8],["wella002","Austin Wells",2],["stanm004","Giancarlo Stanton",10],["chisj001","Jazz Chisholm",5],["rizza001","Anthony Rizzo",3],["volpa001","Anthony Volpe",6],["verda001","Alex Verdugo",7]]}],"park":"NYC21","gameType":"Night","minutes":172,"attendance":45292,"plate":["tumpj901","John Tumpane"],"firstPitch":null,"complete":"2024-09-13"}},{"id":"MLB:2024:R:20240914:NYA:BOS:0","season":2024,"day":"2024-09-14","leg":"0","cutoff":"2024-09-12","history":[{"wins":74,"losses":73,"vsWins":5,"vsLosses":5,"form":"LLLWWLWLWL","shared":7,"previous":["MLB:2024:R:20240911:BOS:BAL:0","MLB:2024:R:20240912:NYA:BOS:0"]},{"wins":85,"losses":62,"vsWins":5,"vsLosses":5,"form":"WLLWWLWLWW","shared":7,"previous":["MLB:2024:R:20240911:NYA:KCA:0","MLB:2024:R:20240912:NYA:BOS:0"]}],"observed":{"teams":[{"team":"BOS","runs":7,"hits":9,"errors":2,"homers":0,"walks":4,"strikeouts":5,"line":[0,0,0,3,4,0,0,0,0],"starter":["bellb002","Brayan Bello"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",8],["dever001","Rafael Devers",5],["oneit001","Tyler O'Neill",7],["yoshm002","Masataka Yoshida",10],["abrew002","Wilyer Abreu",9],["casat001","Triston Casas",3],["stort001","Trevor Story",6],["jansd001","Danny Jansen",2],["valde002","Enmanuel Valdez",4]]},{"team":"NYA","runs":1,"hits":5,"errors":0,"homers":0,"walks":5,"strikeouts":6,"line":[0,0,1,0,0,0,0,0,0],"starter":["coleg001","Gerrit Cole"],"manager":["boona001","Aaron Boone"],"order":[["torrg001","Gleyber Torres",4],["sotoj001","Juan Soto",9],["judga001","Aaron Judge",10],["wella002","Austin Wells",2],["chisj001","Jazz Chisholm",5],["domij003","Jasson Dominguez",8],["rizza001","Anthony Rizzo",3],["volpa001","Anthony Volpe",6],["verda001","Alex Verdugo",7]]}],"park":"NYC21","gameType":"Day","minutes":171,"attendance":46378,"plate":["hudsm901","Marvin Hudson"],"firstPitch":null,"complete":"2024-09-14"}},{"id":"MLB:2024:R:20240915:NYA:BOS:0","season":2024,"day":"2024-09-15","leg":"0","cutoff":"2024-09-13","history":[{"wins":74,"losses":74,"vsWins":5,"vsLosses":6,"form":"LLWWLWLWLL","shared":7,"previous":["MLB:2024:R:20240912:NYA:BOS:0","MLB:2024:R:20240913:NYA:BOS:0"]},{"wins":86,"losses":62,"vsWins":6,"vsLosses":5,"form":"LLWWLWLWWW","shared":8,"previous":["MLB:2024:R:20240912:NYA:BOS:0","MLB:2024:R:20240913:NYA:BOS:0"]}],"observed":{"teams":[{"team":"BOS","runs":2,"hits":8,"errors":1,"homers":1,"walks":3,"strikeouts":9,"line":[0,0,0,2,0,0,0,0,0],"starter":["crawk001","Kutter Crawford"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",7],["gonzr003","Romy Gonzalez",4],["dever001","Rafael Devers",5],["oneit001","Tyler O'Neill",9],["wongc001","Connor Wong",3],["yoshm002","Masataka Yoshida",10],["stort001","Trevor Story",6],["jansd001","Danny Jansen",2],["rafac001","Ceddanne Rafaela",8]]},{"team":"NYA","runs":5,"hits":9,"errors":0,"homers":2,"walks":4,"strikeouts":12,"line":[0,1,3,0,0,0,1,0,null],"starter":["rodoc001","Carlos Rodon"],"manager":["boona001","Aaron Boone"],"order":[["torrg001","Gleyber Torres",4],["sotoj001","Juan Soto",9],["judga001","Aaron Judge",8],["chisj001","Jazz Chisholm",5],["stanm004","Giancarlo Stanton",10],["domij003","Jasson Dominguez",7],["volpa001","Anthony Volpe",6],["cabro002","Oswaldo Cabrera",3],["trevj001","Jose Trevino",2]]}],"park":"NYC21","gameType":"Day","minutes":171,"attendance":45552,"plate":["wendh902","Hunter Wendelstedt"],"firstPitch":null,"complete":"2024-09-15"}},{"id":"MLB:2025:R:20250606:NYA:BOS:0","season":2025,"day":"2025-06-06","leg":"0","cutoff":"2025-06-04","history":[{"wins":30,"losses":34,"vsWins":0,"vsLosses":0,"form":"LLLLWLWLLW","shared":5,"previous":["MLB:2025:R:20250603:BOS:ANA:0","MLB:2025:R:20250604:BOS:ANA:0"]},{"wins":37,"losses":23,"vsWins":0,"vsLosses":0,"form":"WWWWWLLWWL","shared":8,"previous":["MLB:2025:R:20250603:NYA:CLE:0","MLB:2025:R:20250604:NYA:CLE:0"]}],"observed":{"teams":[{"team":"BOS","runs":6,"hits":6,"errors":2,"homers":2,"walks":4,"strikeouts":12,"line":[0,0,0,0,1,3,2,0,0],"starter":["buehw001","Walker Buehler"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",7],["dever001","Rafael Devers",10],["abrew002","Wilyer Abreu",9],["narvc002","Carlos Narvaez",2],["toroa001","Abraham Toro",3],["mayem002","Marcelo Mayer",5],["stort001","Trevor Story",6],["hamid002","David Hamilton",4],["rafac001","Ceddanne Rafaela",8]]},{"team":"NYA","runs":9,"hits":14,"errors":0,"homers":3,"walks":4,"strikeouts":10,"line":[5,2,0,0,1,1,0,0,null],"starter":["warrw001","Will Warren"],"manager":["boona001","Aaron Boone"],"order":[["grist001","Trent Grisham",8],["judga001","Aaron Judge",9],["bellc002","Cody Bellinger",7],["goldp001","Paul Goldschmidt",3],["chisj001","Jazz Chisholm",5],["domij003","Jasson Dominguez",10],["volpa001","Anthony Volpe",6],["wella002","Austin Wells",2],["lemad001","DJ LeMahieu",4]]}],"park":"NYC21","gameType":"Night","minutes":172,"attendance":46783,"plate":["wegnm901","Mark Wegner"],"firstPitch":null,"complete":"2025-06-06"}},{"id":"MLB:2025:R:20250607:NYA:BOS:0","season":2025,"day":"2025-06-07","leg":"0","cutoff":"2025-06-05","history":[{"wins":30,"losses":34,"vsWins":0,"vsLosses":0,"form":"LLLLWLWLLW","shared":5,"previous":["MLB:2025:R:20250603:BOS:ANA:0","MLB:2025:R:20250604:BOS:ANA:0"]},{"wins":38,"losses":23,"vsWins":0,"vsLosses":0,"form":"WWWWLLWWLW","shared":7,"previous":["MLB:2025:R:20250604:NYA:CLE:0","MLB:2025:R:20250605:NYA:CLE:0"]}],"observed":{"teams":[{"team":"BOS","runs":10,"hits":14,"errors":1,"homers":1,"walks":5,"strikeouts":8,"line":[0,1,5,2,0,0,0,0,2],"starter":["crocg001","Garrett Crochet"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",7],["dever001","Rafael Devers",10],["refsr001","Rob Refsnyder",9],["narvc002","Carlos Narvaez",2],["gonzr003","Romy Gonzalez",3],["toroa001","Abraham Toro",5],["stort001","Trevor Story",6],["rafac001","Ceddanne Rafaela",8],["campk002","Kristian Campbell",4]]},{"team":"NYA","runs":7,"hits":7,"errors":0,"homers":1,"walks":3,"strikeouts":15,"line":[0,3,0,2,0,0,0,2,0],"starter":["yarbr001","Ryan Yarbrough"],"manager":["boona001","Aaron Boone"],"order":[["goldp001","Paul Goldschmidt",3],["riceb001","Ben Rice",10],["judga001","Aaron Judge",9],["bellc002","Cody Bellinger",8],["domij003","Jasson Dominguez",7],["lemad001","DJ LeMahieu",4],["wella002","Austin Wells",2],["reyep001","Pablo Reyes",5],["perao002","Oswald Peraza",6]]}],"park":"NYC21","gameType":"Night","minutes":177,"attendance":47020,"plate":["drecb901","Bruce Dreckman"],"firstPitch":null,"complete":"2025-06-07"}},{"id":"MLB:2025:R:20250608:NYA:BOS:0","season":2025,"day":"2025-06-08","leg":"0","cutoff":"2025-06-06","history":[{"wins":30,"losses":35,"vsWins":0,"vsLosses":1,"form":"LLLWLWLLWL","shared":8,"previous":["MLB:2025:R:20250604:BOS:ANA:0","MLB:2025:R:20250606:NYA:BOS:0"]},{"wins":39,"losses":23,"vsWins":1,"vsLosses":0,"form":"WWWLLWWLWW","shared":7,"previous":["MLB:2025:R:20250605:NYA:CLE:0","MLB:2025:R:20250606:NYA:BOS:0"]}],"observed":{"teams":[{"team":"BOS","runs":11,"hits":12,"errors":0,"homers":5,"walks":5,"strikeouts":9,"line":[0,0,0,0,2,5,0,2,2],"starter":["dobbh001","Hunter Dobbins"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",7],["dever001","Rafael Devers",10],["refsr001","Rob Refsnyder",9],["narvc002","Carlos Narvaez",2],["gonzr003","Romy Gonzalez",3],["toroa001","Abraham Toro",5],["stort001","Trevor Story",6],["rafac001","Ceddanne Rafaela",8],["campk002","Kristian Campbell",4]]},{"team":"NYA","runs":7,"hits":10,"errors":1,"homers":3,"walks":6,"strikeouts":6,"line":[2,0,0,0,1,2,0,0,2],"starter":["rodoc001","Carlos Rodon"],"manager":["boona001","Aaron Boone"],"order":[["riceb001","Ben Rice",10],["judga001","Aaron Judge",9],["bellc002","Cody Bellinger",7],["goldp001","Paul Goldschmidt",3],["chisj001","Jazz Chisholm",5],["volpa001","Anthony Volpe",6],["grist001","Trent Grisham",8],["lemad001","DJ LeMahieu",4],["escaj001","J. C. Escarra",2]]}],"park":"NYC21","gameType":"Night","minutes":202,"attendance":45140,"plate":["lives901","Shane Livensparger"],"firstPitch":null,"complete":"2025-06-08"}},{"id":"MLB:2025:R:20250613:BOS:NYA:0","season":2025,"day":"2025-06-13","leg":"0","cutoff":"2025-06-11","history":[{"wins":41,"losses":25,"vsWins":1,"vsLosses":2,"form":"LWWLWWLLWW","shared":8,"previous":["MLB:2025:R:20250610:KCA:NYA:0","MLB:2025:R:20250611:KCA:NYA:0"]},{"wins":34,"losses":36,"vsWins":2,"vsLosses":1,"form":"WLLWLWWLWW","shared":9,"previous":["MLB:2025:R:20250610:BOS:TBA:0","MLB:2025:R:20250611:BOS:TBA:0"]}],"observed":{"teams":[{"team":"NYA","runs":1,"hits":4,"errors":0,"homers":1,"walks":1,"strikeouts":8,"line":[0,0,0,0,0,0,0,0,1,0],"starter":["yarbr001","Ryan Yarbrough"],"manager":["boona001","Aaron Boone"],"order":[["goldp001","Paul Goldschmidt",3],["riceb001","Ben Rice",10],["judga001","Aaron Judge",9],["bellc002","Cody Bellinger",8],["volpa001","Anthony Volpe",6],["domij003","Jasson Dominguez",7],["lemad001","DJ LeMahieu",4],["wella002","Austin Wells",2],["perao002","Oswald Peraza",5]]},{"team":"BOS","runs":2,"hits":6,"errors":1,"homers":0,"walks":6,"strikeouts":9,"line":[0,1,0,0,0,0,0,0,0,1],"starter":["crocg001","Garrett Crochet"],"manager":["coraa001","Alex Cora"],"order":[["refsr001","Rob Refsnyder",7],["dever001","Rafael Devers",10],["gonzr003","Romy Gonzalez",3],["narvc002","Carlos Narvaez",2],["anthr001","Roman Anthony",9],["stort001","Trevor Story",6],["toroa001","Abraham Toro",5],["rafac001","Ceddanne Rafaela",8],["campk002","Kristian Campbell",4]]}],"park":"BOS07","gameType":"Night","minutes":177,"attendance":36622,"plate":["tumpj901","John Tumpane"],"firstPitch":null,"complete":"2025-06-13"}},{"id":"MLB:2025:R:20250614:BOS:NYA:0","season":2025,"day":"2025-06-14","leg":"0","cutoff":"2025-06-12","history":[{"wins":42,"losses":25,"vsWins":1,"vsLosses":2,"form":"WWLWWLLWWW","shared":5,"previous":["MLB:2025:R:20250611:KCA:NYA:0","MLB:2025:R:20250612:KCA:NYA:0"]},{"wins":34,"losses":36,"vsWins":2,"vsLosses":1,"form":"WLLWLWWLWW","shared":9,"previous":["MLB:2025:R:20250610:BOS:TBA:0","MLB:2025:R:20250611:BOS:TBA:0"]}],"observed":{"teams":[{"team":"NYA","runs":3,"hits":6,"errors":1,"homers":0,"walks":3,"strikeouts":8,"line":[0,0,0,0,0,0,2,0,1],"starter":["rodoc001","Carlos Rodon"],"manager":["boona001","Aaron Boone"],"order":[["grist001","Trent Grisham",8],["judga001","Aaron Judge",9],["riceb001","Ben Rice",10],["goldp001","Paul Goldschmidt",3],["chisj001","Jazz Chisholm",5],["volpa001","Anthony Volpe",6],["domij003","Jasson Dominguez",7],["wella002","Austin Wells",2],["lemad001","DJ LeMahieu",4]]},{"team":"BOS","runs":4,"hits":7,"errors":1,"homers":0,"walks":3,"strikeouts":5,"line":[1,0,0,1,1,1,0,0,null],"starter":["dobbh001","Hunter Dobbins"],"manager":["coraa001","Alex Cora"],"order":[["refsr001","Rob Refsnyder",9],["dever001","Rafael Devers",10],["gonzr003","Romy Gonzalez",3],["narvc002","Carlos Narvaez",2],["duraj001","Jarren Duran",7],["stort001","Trevor Story",6],["rafac001","Ceddanne Rafaela",8],["mayem002","Marcelo Mayer",5],["campk002","Kristian Campbell",4]]}],"park":"BOS07","gameType":"Night","minutes":156,"attendance":36414,"plate":["rehaj901","Jeremie Rehak"],"firstPitch":null,"complete":"2025-06-14"}},{"id":"MLB:2025:R:20250615:BOS:NYA:0","season":2025,"day":"2025-06-15","leg":"0","cutoff":"2025-06-13","history":[{"wins":42,"losses":26,"vsWins":1,"vsLosses":3,"form":"WLWWLLWWWL","shared":6,"previous":["MLB:2025:R:20250612:KCA:NYA:0","MLB:2025:R:20250613:BOS:NYA:0"]},{"wins":35,"losses":36,"vsWins":3,"vsLosses":1,"form":"LLWLWWLWWW","shared":7,"previous":["MLB:2025:R:20250611:BOS:TBA:0","MLB:2025:R:20250613:BOS:NYA:0"]}],"observed":{"teams":[{"team":"NYA","runs":0,"hits":5,"errors":1,"homers":0,"walks":3,"strikeouts":11,"line":[0,0,0,0,0,0,0,0,0],"starter":["friem001","Max Fried"],"manager":["boona001","Aaron Boone"],"order":[["grist001","Trent Grisham",8],["riceb001","Ben Rice",3],["judga001","Aaron Judge",10],["bellc002","Cody Bellinger",9],["chisj001","Jazz Chisholm",5],["volpa001","Anthony Volpe",6],["domij003","Jasson Dominguez",7],["escaj001","J. C. Escarra",2],["perao002","Oswald Peraza",4]]},{"team":"BOS","runs":2,"hits":6,"errors":1,"homers":1,"walks":3,"strikeouts":11,"line":[1,0,0,0,1,0,0,0,null],"starter":["bellb002","Brayan Bello"],"manager":["coraa001","Alex Cora"],"order":[["refsr001","Rob Refsnyder",9],["dever001","Rafael Devers",10],["gonzr003","Romy Gonzalez",3],["stort001","Trevor Story",6],["toroa001","Abraham Toro",5],["duraj001","Jarren Duran",7],["rafac001","Ceddanne Rafaela",8],["wongc001","Connor Wong",2],["campk002","Kristian Campbell",4]]}],"park":"BOS07","gameType":"Day","minutes":150,"attendance":36475,"plate":["conrc901","Chris Conroy"],"firstPitch":null,"complete":"2025-06-15"}},{"id":"MLB:2025:R:20250821:NYA:BOS:0","season":2025,"day":"2025-08-21","leg":"0","cutoff":"2025-08-19","history":[{"wins":68,"losses":59,"vsWins":5,"vsLosses":1,"form":"LLLWLWWLLL","shared":6,"previous":["MLB:2025:R:20250818:BOS:BAL:0","MLB:2025:R:20250819:BOS:BAL:0"]},{"wins":68,"losses":57,"vsWins":1,"vsLosses":5,"form":"LWLWWLWWWW","shared":7,"previous":["MLB:2025:R:20250817:SLN:NYA:0","MLB:2025:R:20250819:TBA:NYA:0"]}],"observed":{"teams":[{"team":"BOS","runs":6,"hits":10,"errors":1,"homers":1,"walks":9,"strikeouts":5,"line":[0,1,0,0,1,1,1,0,2],"starter":["gioll001","Lucas Giolito"],"manager":["coraa001","Alex Cora"],"order":[["anthr001","Roman Anthony",9],["brega001","Alex Bregman",5],["duraj001","Jarren Duran",7],["stort001","Trevor Story",6],["lowen001","Nathaniel Lowe",3],["yoshm002","Masataka Yoshida",10],["rafac001","Ceddanne Rafaela",8],["hamid002","David Hamilton",4],["narvc002","Carlos Narvaez",2]]},{"team":"NYA","runs":3,"hits":8,"errors":4,"homers":1,"walks":5,"strikeouts":6,"line":[0,1,0,1,1,0,0,0,0],"starter":["gil-l001","Luis Gil"],"manager":["boona001","Aaron Boone"],"order":[["grist001","Trent Grisham",8],["judga001","Aaron Judge",10],["bellc002","Cody Bellinger",7],["stanm004","Giancarlo Stanton",9],["riceb001","Ben Rice",2],["chisj001","Jazz Chisholm",4],["goldp001","Paul Goldschmidt",3],["mcmar001","Ryan McMahon",5],["volpa001","Anthony Volpe",6]]}],"park":"NYC21","gameType":"Night","minutes":205,"attendance":47036,"plate":["marqa901","Alfonso Marquez"],"firstPitch":null,"complete":"2025-08-21"}},{"id":"MLB:2025:R:20250822:NYA:BOS:0","season":2025,"day":"2025-08-22","leg":"0","cutoff":"2025-08-20","history":[{"wins":68,"losses":59,"vsWins":5,"vsLosses":1,"form":"LLLWLWWLLL","shared":6,"previous":["MLB:2025:R:20250818:BOS:BAL:0","MLB:2025:R:20250819:BOS:BAL:0"]},{"wins":69,"losses":57,"vsWins":1,"vsLosses":5,"form":"WLWWLWWWWW","shared":6,"previous":["MLB:2025:R:20250819:TBA:NYA:0","MLB:2025:R:20250820:TBA:NYA:0"]}],"observed":{"teams":[{"team":"BOS","runs":1,"hits":6,"errors":0,"homers":0,"walks":4,"strikeouts":9,"line":[0,0,0,0,0,0,1,0,0],"starter":["bellb002","Brayan Bello"],"manager":["coraa001","Alex Cora"],"order":[["gonzr003","Romy Gonzalez",3],["brega001","Alex Bregman",5],["anthr001","Roman Anthony",10],["stort001","Trevor Story",6],["garcj008","Jhostynxon Garcia",9],["duraj001","Jarren Duran",7],["rafac001","Ceddanne Rafaela",4],["eaton001","Nate Eaton",8],["wongc001","Connor Wong",2]]},{"team":"NYA","runs":0,"hits":3,"errors":0,"homers":0,"walks":1,"strikeouts":9,"line":[0,0,0,0,0,0,0,0,0],"starter":["friem001","Max Fried"],"manager":["boona001","Aaron Boone"],"order":[["grist001","Trent Grisham",8],["riceb001","Ben Rice",3],["judga001","Aaron Judge",10],["bellc002","Cody Bellinger",9],["chisj001","Jazz Chisholm",4],["domij003","Jasson Dominguez",7],["volpa001","Anthony Volpe",6],["mcmar001","Ryan McMahon",5],["wella002","Austin Wells",2]]}],"park":"NYC21","gameType":"Night","minutes":158,"attendance":46064,"plate":["barrl901","Lance Barrett"],"firstPitch":null,"complete":"2025-08-22"}},{"id":"MLB:2025:R:20250823:NYA:BOS:0","season":2025,"day":"2025-08-23","leg":"0","cutoff":"2025-08-21","history":[{"wins":69,"losses":59,"vsWins":6,"vsLosses":1,"form":"LLWLWWLLLW","shared":6,"previous":["MLB:2025:R:20250819:BOS:BAL:0","MLB:2025:R:20250821:NYA:BOS:0"]},{"wins":69,"losses":58,"vsWins":1,"vsLosses":6,"form":"LWWLWWWWWL","shared":7,"previous":["MLB:2025:R:20250820:TBA:NYA:0","MLB:2025:R:20250821:NYA:BOS:0"]}],"observed":{"teams":[{"team":"BOS","runs":12,"hits":17,"errors":1,"homers":2,"walks":5,"strikeouts":7,"line":[0,0,2,2,1,0,0,0,7],"starter":["crocg001","Garrett Crochet"],"manager":["coraa001","Alex Cora"],"order":[["anthr001","Roman Anthony",9],["brega001","Alex Bregman",5],["duraj001","Jarren Duran",7],["stort001","Trevor Story",6],["lowen001","Nathaniel Lowe",3],["yoshm002","Masataka Yoshida",10],["rafac001","Ceddanne Rafaela",8],["hamid002","David Hamilton",4],["narvc002","Carlos Narvaez",2]]},{"team":"NYA","runs":1,"hits":7,"errors":1,"homers":1,"walks":2,"strikeouts":13,"line":[0,0,0,1,0,0,0,0,0],"starter":["warrw001","Will Warren"],"manager":["boona001","Aaron Boone"],"order":[["goldp001","Paul Goldschmidt",3],["judga001","Aaron Judge",10],["bellc002","Cody Bellinger",7],["stanm004","Giancarlo Stanton",9],["rosaa003","Amed Rosario",5],["grist001","Trent Grisham",8],["volpa001","Anthony Volpe",6],["cabaj001","Jose Caballero",4],["wella002","Austin Wells",2]]}],"park":"NYC21","gameType":"Day","minutes":169,"attendance":45512,"plate":["torrc901","Carlos Torres"],"firstPitch":null,"complete":"2025-08-23"}},{"id":"MLB:2025:R:20250824:NYA:BOS:0","season":2025,"day":"2025-08-24","leg":"0","cutoff":"2025-08-22","history":[{"wins":70,"losses":59,"vsWins":7,"vsLosses":1,"form":"LWLWWLLLWW","shared":5,"previous":["MLB:2025:R:20250821:NYA:BOS:0","MLB:2025:R:20250822:NYA:BOS:0"]},{"wins":69,"losses":59,"vsWins":1,"vsLosses":7,"form":"WWLWWWWWLL","shared":7,"previous":["MLB:2025:R:20250821:NYA:BOS:0","MLB:2025:R:20250822:NYA:BOS:0"]}],"observed":{"teams":[{"team":"BOS","runs":2,"hits":5,"errors":0,"homers":0,"walks":5,"strikeouts":10,"line":[0,0,0,0,0,2,0,0,0],"starter":["may-d003","Dustin May"],"manager":["coraa001","Alex Cora"],"order":[["gonzr003","Romy Gonzalez",3],["brega001","Alex Bregman",5],["anthr001","Roman Anthony",10],["stort001","Trevor Story",6],["eaton001","Nate Eaton",8],["duraj001","Jarren Duran",7],["rafac001","Ceddanne Rafaela",4],["narvc002","Carlos Narvaez",2],["garcj008","Jhostynxon Garcia",9]]},{"team":"NYA","runs":7,"hits":7,"errors":0,"homers":4,"walks":4,"strikeouts":7,"line":[0,2,1,1,1,0,0,2,null],"starter":["rodoc001","Carlos Rodon"],"manager":["boona001","Aaron Boone"],"order":[["grist001","Trent Grisham",8],["judga001","Aaron Judge",10],["riceb001","Ben Rice",3],["bellc002","Cody Bellinger",7],["stanm004","Giancarlo Stanton",9],["chisj001","Jazz Chisholm",4],["mcmar001","Ryan McMahon",5],["cabaj001","Jose Caballero",6],["wella002","Austin Wells",2]]}],"park":"NYC21","gameType":"Night","minutes":169,"attendance":44640,"plate":["ramoc901","Charlie Ramos"],"firstPitch":null,"complete":"2025-08-24"}},{"id":"MLB:2025:R:20250912:BOS:NYA:0","season":2025,"day":"2025-09-12","leg":"0","cutoff":"2025-09-10","history":[{"wins":80,"losses":65,"vsWins":2,"vsLosses":8,"form":"WLWLWLWWLL","shared":8,"previous":["MLB:2025:R:20250909:NYA:DET:0","MLB:2025:R:20250910:NYA:DET:0"]},{"wins":81,"losses":66,"vsWins":8,"vsLosses":2,"form":"WWWLLLWWWL","shared":5,"previous":["MLB:2025:R:20250909:ATH:BOS:0","MLB:2025:R:20250910:ATH:BOS:0"]}],"observed":{"teams":[{"team":"NYA","runs":4,"hits":9,"errors":2,"homers":1,"walks":4,"strikeouts":8,"line":[1,0,1,0,0,0,2,0,0],"starter":["gil-l001","Luis Gil"],"manager":["boona001","Aaron Boone"],"order":[["grist001","Trent Grisham",8],["judga001","Aaron Judge",10],["riceb001","Ben Rice",3],["bellc002","Cody Bellinger",9],["stanm004","Giancarlo Stanton",7],["chisj001","Jazz Chisholm",4],["wella002","Austin Wells",2],["cabaj001","Jose Caballero",6],["mcmar001","Ryan McMahon",5]]},{"team":"BOS","runs":1,"hits":2,"errors":3,"homers":1,"walks":5,"strikeouts":10,"line":[0,0,0,0,0,0,1,0,0],"starter":["gioll001","Lucas Giolito"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",7],["brega001","Alex Bregman",5],["stort001","Trevor Story",6],["lowen001","Nathaniel Lowe",3],["yoshm002","Masataka Yoshida",10],["narvc002","Carlos Narvaez",2],["hamid002","David Hamilton",4],["eaton001","Nate Eaton",9],["rafac001","Ceddanne Rafaela",8]]}],"park":"BOS07","gameType":"Night","minutes":177,"attendance":36760,"plate":["littw901","Will Little"],"firstPitch":null,"complete":"2025-09-12"}},{"id":"MLB:2025:R:20250913:BOS:NYA:0","season":2025,"day":"2025-09-13","leg":"0","cutoff":"2025-09-11","history":[{"wins":81,"losses":65,"vsWins":2,"vsLosses":8,"form":"LWLWLWWLLW","shared":7,"previous":["MLB:2025:R:20250910:NYA:DET:0","MLB:2025:R:20250911:NYA:DET:0"]},{"wins":81,"losses":66,"vsWins":8,"vsLosses":2,"form":"WWWLLLWWWL","shared":5,"previous":["MLB:2025:R:20250909:ATH:BOS:0","MLB:2025:R:20250910:ATH:BOS:0"]}],"observed":{"teams":[{"team":"NYA","runs":5,"hits":10,"errors":1,"homers":1,"walks":4,"strikeouts":7,"line":[2,0,1,0,1,0,0,0,1],"starter":["friem001","Max Fried"],"manager":["boona001","Aaron Boone"],"order":[["grist001","Trent Grisham",8],["riceb001","Ben Rice",3],["judga001","Aaron Judge",10],["bellc002","Cody Bellinger",9],["chisj001","Jazz Chisholm",4],["domij003","Jasson Dominguez",7],["cabaj001","Jose Caballero",6],["wella002","Austin Wells",2],["mcmar001","Ryan McMahon",5]]},{"team":"BOS","runs":3,"hits":10,"errors":0,"homers":2,"walks":2,"strikeouts":10,"line":[0,0,0,0,1,1,0,1,0],"starter":["bellb002","Brayan Bello"],"manager":["coraa001","Alex Cora"],"order":[["gonzr003","Romy Gonzalez",3],["brega001","Alex Bregman",5],["stort001","Trevor Story",6],["refsr001","Rob Refsnyder",7],["narvc002","Carlos Narvaez",10],["eaton001","Nate Eaton",9],["sogan001","Nick Sogard",4],["wongc001","Connor Wong",2],["rafac001","Ceddanne Rafaela",8]]}],"park":"BOS07","gameType":"Day","minutes":193,"attendance":36315,"plate":["addir901","Ryan Additon"],"firstPitch":null,"complete":"2025-09-13"}},{"id":"MLB:2025:R:20250914:BOS:NYA:0","season":2025,"day":"2025-09-14","leg":"0","cutoff":"2025-09-12","history":[{"wins":82,"losses":65,"vsWins":3,"vsLosses":8,"form":"WLWLWWLLWW","shared":7,"previous":["MLB:2025:R:20250911:NYA:DET:0","MLB:2025:R:20250912:BOS:NYA:0"]},{"wins":81,"losses":67,"vsWins":8,"vsLosses":3,"form":"WWLLLWWWLL","shared":7,"previous":["MLB:2025:R:20250910:ATH:BOS:0","MLB:2025:R:20250912:BOS:NYA:0"]}],"observed":{"teams":[{"team":"NYA","runs":4,"hits":7,"errors":0,"homers":3,"walks":1,"strikeouts":16,"line":[0,0,0,2,1,0,1,0,0],"starter":["warrw001","Will Warren"],"manager":["boona001","Aaron Boone"],"order":[["slata001","Austin Slater",9],["judga001","Aaron Judge",10],["bellc002","Cody Bellinger",8],["stanm004","Giancarlo Stanton",7],["rosaa003","Amed Rosario",5],["goldp001","Paul Goldschmidt",3],["chisj001","Jazz Chisholm",4],["cabaj001","Jose Caballero",6],["riceb001","Ben Rice",2]]},{"team":"BOS","runs":6,"hits":12,"errors":0,"homers":1,"walks":1,"strikeouts":5,"line":[6,0,0,0,0,0,0,0,null],"starter":["crocg001","Garrett Crochet"],"manager":["coraa001","Alex Cora"],"order":[["duraj001","Jarren Duran",7],["brega001","Alex Bregman",5],["stort001","Trevor Story",6],["lowen001","Nathaniel Lowe",3],["gonzr003","Romy Gonzalez",4],["yoshm002","Masataka Yoshida",10],["refsr001","Rob Refsnyder",9],["narvc002","Carlos Narvaez",2],["rafac001","Ceddanne Rafaela",8]]}],"park":"BOS07","gameType":"Night","minutes":155,"attendance":35437,"plate":["willr901","Ryan Wills"],"firstPitch":null,"complete":"2025-09-14"}}]};
+"use strict";
+const el = (id) => document.getElementById(id);
+const escapeText = (value) =>
+  value == null
+    ? "Unavailable"
+    : String(value).replace(
+        /[&<>"']/g,
+        (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      );
+const code = (t) => (t === "NYA" ? "NYY" : "BOS");
+const short = (t) => (t === "NYA" ? "Yankees" : "Red Sox");
+const views = { box: "Box score", lineups: "Lineups", form: "Prior form", sources: "Sources" };
+const positions = ["", "P", "C", "1B", "2B", "3B", "SS", "LF", "CF", "RF", "DH"];
+const revision = document.querySelector('meta[name="revision"]').content;
+const latest = archive.events.at(-1);
+const day = (d, long = false) =>
+  new Date(d + "T12:00:00Z").toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    day: "numeric",
+    month: long ? "long" : "short",
+    ...(long ? { year: "numeric" } : {}),
+  });
+const href = (e, view) => "#" + e.id + "/" + view;
+const selected = (yes) => (yes ? ' aria-current="page"' : "");
+const pair = (e) => e.observed.teams;
+const result = (e) =>
+  pair(e)
+    .map((t) => code(t.team) + " " + t.runs)
+    .join(" at ");
+const label = (e) => day(e.day, true) + ", " + result(e);
+const description = (e) => label(e) + ", final";
+const format = (n) => (n == null ? "Unavailable" : n.toLocaleString("en-US"));
+const stat = (key, val) => "<div><dt>" + key + "</dt><dd>" + val + "</dd></div>";
+const join = (rows) => rows.join("");
+const h2 = (title, extra = "") => '<div class="heading"><h2>' + title + "</h2>" + extra + "</div>";
+const note = (s) => '<p class="note">' + s + "</p>";
+const anchor = (url, title) => '<a href="' + url + '">' + title + "</a>";
+function schedule(e, view) {
+  const games = archive.events.filter((g) => g.season === e.season).reverse();
+  const idx = games.indexOf(e);
+  const counts = { BOS: 0, NYA: 0 };
+  for (const g of games) {
+    const [a, b] = pair(g);
+    counts[a.runs > b.runs ? a.team : b.team]++;
+  }
+  const series = counts.BOS > counts.NYA ? "Boston" : "New York";
+  const wins = Math.max(counts.BOS, counts.NYA);
+  const summary = series + " won " + wins + "–" + (games.length - wins);
+  el("years").innerHTML = join(
+    Object.keys(archive.sources).map((y) => {
+      const g = archive.events.findLast((v) => String(v.season) === y);
+      return (
+        '<a data-focus="year-' +
+        y +
+        '" href="' +
+        href(g, view) +
+        '"' +
+        selected(g.season === e.season) +
+        ">" +
+        y +
+        "</a>"
+      );
+    }),
+  );
+  el("log").innerHTML =
+    '<div class="series"><h2>Full season</h2><span>' +
+    summary +
+    "</span></div>" +
+    '<div class="cols labels"><span>Date</span><span>Road</span><span>Home</span></div>' +
+    join(
+      games.map((g) => {
+        const [a, b] = pair(g);
+        const cell = (t, other) =>
+          '<span class="' +
+          (t.runs > other.runs ? "won" : "") +
+          '">' +
+          code(t.team) +
+          " <b>" +
+          t.runs +
+          "</b></span>";
+        return (
+          '<a class="cols meet" data-focus="game-' +
+          g.id +
+          '" href="' +
+          href(g, view) +
+          '" aria-label="' +
+          description(g) +
+          '"' +
+          selected(g === e) +
+          '><time datetime="' +
+          g.day +
+          '">' +
+          day(g.day) +
+          "</time>" +
+          cell(a, b) +
+          cell(b, a) +
+          "</a>"
+        );
+      }),
+    );
+  const move = (target, name, icon) =>
+    target
+      ? '<a href="' +
+        href(target, view) +
+        '" aria-label="' +
+        name +
+        ' game" data-focus="' +
+        name +
+        '">' +
+        icon +
+        "</a>"
+      : '<span aria-hidden="true">' + icon + "</span>";
+  el("picker").innerHTML =
+    '<div class="series"><h2>Full season</h2><span>' +
+    summary +
+    '</span></div><div class="selector">' +
+    move(games[idx + 1], "Earlier", "‹") +
+    '<select id="choose" data-focus="choose" aria-label="Select a game">' +
+    join(
+      games.map(
+        (g) =>
+          '<option value="' +
+          href(g, view) +
+          '"' +
+          (g === e ? " selected" : "") +
+          ">" +
+          day(g.day) +
+          " · " +
+          result(g) +
+          "</option>",
+      ),
+    ) +
+    "</select>" +
+    move(games[idx - 1], "Later", "›") +
+    "</div>";
+  el("choose").addEventListener("change", (event) => {
+    location.hash = event.target.value;
+  });
+}
+function scoreboard(e, view) {
+  const o = e.observed;
+  const [a, b] = pair(e);
+  const club = (t, where) =>
+    '<div class="club"><span>' +
+    where +
+    "</span><b>" +
+    short(t.team) +
+    "</b><small>" +
+    archive.clubs[t.team] +
+    "</small></div>";
+  const n = a.line.length;
+  el("score").innerHTML =
+    '<div class="mast"><p>' +
+    day(e.day, true) +
+    " &nbsp; · &nbsp; " +
+    escapeText(o.gameType) +
+    ' game</p><div class="sides">' +
+    club(a, "Away") +
+    '<div class="tally"><div><b>' +
+    a.runs +
+    "</b><i>–</i><b>" +
+    b.runs +
+    "</b></div><span>Final" +
+    (n !== 9 ? " / " + n : "") +
+    "</span></div>" +
+    club(b, "Home") +
+    "</div>" +
+    '<p class="park">' +
+    archive.venues[o.park].replace(" II", "") +
+    " &nbsp; · &nbsp; " +
+    (o.minutes == null
+      ? "Duration unavailable"
+      : Math.floor(o.minutes / 60) + "h " + String(o.minutes % 60).padStart(2, "0") + "m") +
+    "</p></div>";
+  el("views").innerHTML = join(
+    Object.entries(views).map(
+      ([k, v]) =>
+        '<a data-focus="' +
+        k +
+        '" href="' +
+        href(e, k) +
+        '"' +
+        selected(view === k) +
+        ">" +
+        v +
+        "</a>",
+    ),
+  );
+}
+function teamPair(e, fn) {
+  return (
+    '<div class="twins">' +
+    join(
+      pair(e).map(
+        (t, i) => "<section><h3>" + archive.clubs[t.team] + "</h3>" + fn(t, i) + "</section>",
+      ),
+    ) +
+    "</div>"
+  );
+}
+function box(e) {
+  const o = e.observed;
+  const [a, b] = pair(e);
+  const cell = (t) =>
+    '<tr><th scope="row">' +
+    code(t.team) +
+    "</th>" +
+    join(t.line.map((x) => "<td" + (x ? ' class="scored"' : "") + ">" + (x ?? "x") + "</td>")) +
+    '<td class="runs">' +
+    t.runs +
+    "</td><td>" +
+    format(t.hits) +
+    "</td><td>" +
+    format(t.errors) +
+    "</td></tr>";
+  const headers = a.line.map((_, i) => i + 1).concat(["R", "H", "E"]);
+  return (
+    h2("Line score", '<span class="dim">' + a.line.length + " innings</span>") +
+    '<table class="innings"><caption class="sr">Runs by inning, final runs, hits and errors</caption><thead><tr><th scope="col">Club</th>' +
+    join(headers.map((h) => '<th scope="col">' + h + "</th>")) +
+    "</tr></thead><tbody>" +
+    cell(a) +
+    cell(b) +
+    "</tbody></table>" +
+    '<p class="key">R · Runs &nbsp; H · Hits &nbsp; E · Errors' +
+    (b.line.includes(null) ? " &nbsp; x · Did not bat" : "") +
+    "</p>" +
+    h2("Game details") +
+    teamPair(
+      e,
+      (t) =>
+        "<dl>" +
+        stat("Starter", escapeText(t.starter[1])) +
+        stat("Manager", escapeText(t.manager[1])) +
+        stat("Home runs", format(t.homers)) +
+        stat("Walks", format(t.walks)) +
+        stat("Strikeouts", format(t.strikeouts)) +
+        "</dl>",
+    ) +
+    '<dl class="facts">' +
+    stat("Plate umpire", escapeText(o.plate[1])) +
+    stat("Attendance", format(o.attendance)) +
+    stat("First pitch", "Time unavailable") +
+    "</dl>"
+  );
+}
+function lineups(e) {
+  return (
+    h2("Starting lineups") +
+    note(
+      "These are the recorded batting orders. The logs do not say when the teams announced them.",
+    ) +
+    teamPair(
+      e,
+      (t) =>
+        "<ol>" +
+        join(
+          t.order.map(
+            (p, i) =>
+              '<li><span aria-hidden="true">' +
+              (i + 1) +
+              "</span><b>" +
+              escapeText(p[1]) +
+              "</b><span>" +
+              escapeText(positions[p[2]]) +
+              "</span></li>",
+          ),
+        ) +
+        "</ol><dl>" +
+        stat("Starter", escapeText(t.starter[1])) +
+        stat("Manager", escapeText(t.manager[1])) +
+        "</dl>",
+    )
+  );
+}
+function form(e) {
+  return (
+    h2("Prior form") +
+    '<p class="cutoff">Results through ' +
+    day(e.cutoff, true) +
+    "</p>" +
+    note(
+      "This reconstruction uses completed games through two calendar days before the matchup. It excludes the previous day, the game shown above and every game on its date.",
+    ) +
+    teamPair(e, (_, i) => {
+      const h = e.history[i];
+      const met = h.vsWins + h.vsLosses > 0;
+      return (
+        "<dl>" +
+        stat("Season W–L", h.wins + "–" + h.losses) +
+        stat("Against rival", met ? h.vsWins + "–" + h.vsLosses : "No meetings") +
+        stat("Prior lineup overlap", h.shared == null ? "Unavailable" : h.shared + " of 9") +
+        "</dl>" +
+        '<p class="recent">Last ' +
+        h.form.length +
+        ' · oldest first</p><div class="streak">' +
+        join([...h.form].map((v) => '<span class="' + v + '">' + v + "</span>")) +
+        "</div>"
+      );
+    }) +
+    note(
+      "W means win and L means loss. Lineup overlap counts players in both of the two most recent eligible starting orders, regardless of batting slot. A suspended game enters the record only after completion.",
+    ) +
+    note(
+      "These are same-season historical summaries. The source lacks original publication times, so they cannot certify what was known before first pitch. No win probabilities are issued.",
+    )
+  );
+}
+function sources(e) {
+  const o = e.observed;
+  const s = archive.sources[e.season];
+  return (
+    h2("Source record") +
+    note(
+      "All 13 regular-season meetings in each of 2024 and 2025 come from the Retrosheet game logs. Box scores, starters, managers, umpires and lineups describe observed games. Exact start times, weather forecasts, injuries and pregame announcements are unavailable.",
+    ) +
+    '<dl class="source">' +
+    stat("Game ID", e.id) +
+    stat(
+      "Game log",
+      anchor(s.url, "Retrosheet " + e.season + " ZIP") + " · " + format(s.bytes) + " bytes",
+    ) +
+    stat("Park", o.park + " · " + archive.venues[o.park]) +
+    stat("Retrieved UTC", s.retrieved.replace("T", " ").split(".")[0]) +
+    stat("Last modified", s.modified) +
+    stat("ZIP SHA-256", s.sha256) +
+    stat("Archive version", archive.version) +
+    stat("Archive fingerprint", revision) +
+    "</dl>" +
+    note(
+      "NYY displays Retrosheet club NYA. The ID retains competition, season, regular-season phase, original date, home and visiting clubs, and game number. Later source corrections may change results.",
+    ) +
+    '<p class="references">' +
+    anchor("https://www.retrosheet.org/gamelogs/index.html", "Game logs") +
+    anchor("https://www.retrosheet.org/gamelogs/glfields.txt", "Field guide") +
+    anchor(
+      o.park === "BOS07"
+        ? "https://www.retrosheet.org/boxesetc/B/PK_BOS07.htm"
+        : "https://www.retrosheet.org/boxesetc/N/PK_NYC21.htm",
+      "Ballpark",
+    ) +
+    anchor("https://www.retrosheet.org/notice.txt", "Usage terms") +
+    "</p>"
+  );
+}
+function render() {
+  const previous = document.activeElement;
+  const focus = previous.dataset.focus;
+  // History can remove an outbound source link or replace the active detail link.
+  const restoreDetail =
+    el("detail").contains(previous) ||
+    el("views").contains(previous) ||
+    el("error").contains(previous);
+
+  const path =
+    (["#notice", "#content", "#views"].includes(location.hash) ? "" : location.hash.slice(1)) ||
+    href(latest, "box").slice(1);
+  const [id, view] = path.split("/");
+  const e = archive.events.find((g) => g.id === id);
+  const valid = !!e && Object.hasOwn(views, view) && path === id + "/" + view;
+  el("error").hidden = valid;
+  document.querySelectorAll(".skip").forEach((link) => {
+    link.hidden = !valid;
+  });
+  el("layout").hidden = !valid;
+  if (!valid) {
+    el("years").replaceChildren();
+    document.title = "Game unavailable · Diamond";
+    el("status").textContent = "Game or view unavailable";
+    for (const id of ["score", "detail", "log", "picker", "views"]) el(id).replaceChildren();
+    el("error").querySelector("a").focus();
+    return;
+  }
+  schedule(e, view);
+  scoreboard(e, view);
+  el("detail").innerHTML = { box, lineups, form, sources }[view](e);
+  document.title = label(e) + " · " + views[view] + " · Diamond";
+  el("status").textContent = description(e) + ". " + views[view] + ".";
+  el("revision").textContent = "Archive " + revision.slice(0, 12);
+  if (restoreDetail) {
+    focusDetail();
+  } else if (focus) {
+    const next = [...document.querySelectorAll("[data-focus]")].find(
+      (x) => x.dataset.focus === focus && x.getClientRects().length,
+    );
+    (
+      next ||
+      (el("choose").getClientRects().length
+        ? el("choose")
+        : el("log").querySelector("[aria-current]"))
+    ).focus();
+  }
+}
+function focusDetail() {
+  el("views").querySelector("[aria-current]").focus();
+}
+document.querySelectorAll(".skip").forEach((link) =>
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (link.hash === "#views") focusDetail();
+    else el("content").focus();
+  }),
+);
+document.querySelector(".credit-link").addEventListener("click", (event) => {
+  event.preventDefault();
+  el("notice").focus();
+});
+window.addEventListener("hashchange", render);
+render();
+</script>
+  </body>
+</html>
